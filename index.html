@@ -1,306 +1,740 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Katalog Diyanda Gallery</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Katalog Undangan – Diyanda Gallery</title>
 <style>
-:root{--bg:#faf7f5;--card:#fff;--text:#2b2326;--muted:#7a6f73;--accent:#b5476a;--line:#eadfe2;--chip:#f3ebee}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1d1719;--card:#2a2225;--text:#f3ecee;--muted:#b3a4a9;--accent:#e07a9a;--line:#3d3236;--chip:#352b2e}}
-:root[data-theme="dark"]{--bg:#1d1719;--card:#2a2225;--text:#f3ecee;--muted:#b3a4a9;--accent:#e07a9a;--line:#3d3236;--chip:#352b2e}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}
-header{padding:20px 16px 8px;text-align:center}
-header h1{margin:0;font-size:22px;color:var(--accent)}
-header p{margin:4px 0 0;color:var(--muted);font-size:14px}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 14px;border-radius:999px;font-size:14px;cursor:pointer}
-.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
-.tab:disabled{opacity:.5;cursor:default}
-.toolbar{padding:0 16px 12px;display:flex;flex-direction:column;gap:10px}
-input[type=search]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-size:15px}
-.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;border:none;background:var(--chip);color:var(--text);padding:6px 12px;border-radius:999px;font-size:13px;cursor:pointer}
-.chip.active{background:var(--text);color:var(--bg)}
-main{padding:0 16px 40px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media (min-width:720px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer}
-.thumb{aspect-ratio:3/4;background:var(--chip);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;overflow:hidden;text-align:center}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.info{padding:10px 12px 12px}
-.code{font-weight:600;font-size:15px}
-.size{color:var(--muted);font-size:12px;margin-top:2px}
-.price{margin-top:6px;font-weight:700;color:var(--accent);font-size:16px}
-.spec{margin-top:6px;font-size:12px;color:var(--muted)}
-.empty{text-align:center;color:var(--muted);padding:40px 16px;font-size:15px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 24px}
-
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:50}
-.modal[hidden]{display:none}
-.sheet{background:var(--card);color:var(--text);width:100%;max-width:520px;max-height:94vh;display:flex;flex-direction:column;border-radius:18px 18px 0 0;padding:14px 0 16px;overflow:hidden}
-@media (min-width:720px){.modal{align-items:center}.sheet{border-radius:18px}}
-.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.track::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;scroll-snap-align:center;padding:0 16px;text-align:center}
-.slide .img{aspect-ratio:3/4;max-height:58vh;margin:0 auto;width:auto;max-width:100%;background:var(--chip);border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--muted)}
-.slide .img img{width:100%;height:100%;object-fit:cover;display:block}
-.slide h2{margin:12px 0 2px;font-size:20px}
-.slide .size{font-size:14px;color:var(--muted)}
-.slide .price{font-size:20px;color:var(--accent);font-weight:700;margin-top:4px}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px 0}
-.nav button{border:1px solid var(--line);background:var(--card);color:var(--text);width:44px;height:44px;border-radius:50%;font-size:18px;cursor:pointer}
-.counter{font-size:13px;color:var(--muted)}
-.wa{display:block;margin:12px 16px 0;text-align:center;background:#25d366;color:#fff;text-decoration:none;padding:12px;border-radius:12px;font-weight:600}
-.close{display:block;margin:8px 16px 0;background:none;border:1px solid var(--line);color:var(--text);padding:10px;border-radius:12px;font-size:14px;cursor:pointer}
-.desc{margin-top:8px;font-size:13px;color:var(--muted);white-space:pre-line}
-.slide .spec{margin-top:6px;font-size:13px;color:var(--muted)}
+  :root {
+    --bg: #f5f1ea;
+    --card: #fffdf9;
+    --ink: #2e3a35;
+    --muted: #7a7468;
+    --sage: #56705f;
+    --sage-soft: #e3ebe4;
+    --clay: #a57a5e;
+    --line: #e2d9cb;
+    --img-bg: #ece6dc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+  }
+  header {
+    padding: 28px 20px 12px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    font-size: 26px;
+    margin: 0 0 4px;
+    letter-spacing: 0.3px;
+  }
+  header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 16px 48px;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 16px 0 20px;
+  }
+  .tab {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .tab.active {
+    background: var(--sage);
+    border-color: var(--sage);
+    color: #fff;
+  }
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .series-wrap {
+    overflow-x: auto;
+    flex: 1 1 500px;
+    padding-bottom: 4px;
+  }
+  .series {
+    display: grid;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-flow: column;
+    gap: 6px;
+    width: max-content;
+  }
+  .chip {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .chip.active {
+    background: var(--sage-soft);
+    border-color: var(--sage);
+    color: var(--sage);
+    font-weight: 600;
+  }
+  .sort {
+    display: flex;
+    flex-direction: column;
+    font-size: 12px;
+    color: var(--muted);
+    gap: 4px;
+  }
+  .sort select {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 14px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  @media (min-width: 720px) {
+    .grid { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .card:hover { border-color: var(--sage); }
+  .card img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    display: block;
+    background: var(--img-bg);
+  }
+  .card .meta {
+    padding: 10px 12px 12px;
+  }
+  .card .kode {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .card .harga {
+    font-size: 14px;
+    color: var(--clay);
+    margin-top: 2px;
+  }
+  .empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 40px 0;
+  }
+  /* modal */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(40, 45, 42, 0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 10;
+  }
+  .overlay.open { display: flex; }
+  .modal {
+    background: var(--card);
+    border-radius: 14px;
+    max-width: 820px;
+    width: 100%;
+    max-height: 92vh;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 640px) {
+    .modal { grid-template-columns: 1fr 1fr; }
+  }
+  .modal img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: var(--img-bg);
+    min-height: 300px;
+  }
+  .modal .body {
+    padding: 22px 22px 24px;
+  }
+  .modal h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    margin: 0 0 4px;
+    font-size: 22px;
+  }
+  .modal .price {
+    color: var(--clay);
+    font-size: 18px;
+    margin: 0 0 16px;
+  }
+  .detail {
+    border-top: 1px solid var(--line);
+  }
+  .detail div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .detail span:first-child { color: var(--muted); }
+  .detail span:last-child { text-align: right; }
+  .wa {
+    display: block;
+    margin-top: 18px;
+    background: var(--sage);
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 15px;
+  }
+  .wa:hover { background: #475f50; }
+  .close {
+    float: right;
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: var(--muted);
+    cursor: pointer;
+    line-height: 1;
+    margin: -4px -4px 0 0;
+  }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 24px 16px;
+  }
 </style>
 </head>
 <body>
+
 <header>
   <h1>Diyanda Gallery</h1>
-  <p>Katalog undangan</p>
+  <p>Katalog Undangan Pernikahan &amp; Khitanan</p>
 </header>
 
-<div class="tabs" id="cats">
-  <button class="tab active" data-cat="blangko">Undangan Blangko</button>
-  <button class="tab" data-cat="artpaper" disabled>Artpaper (segera)</button>
-  <button class="tab" data-cat="custom" disabled>Custom (segera)</button>
-</div>
+<main class="wrap">
+  <nav class="tabs" id="tabs"></nav>
 
-<section class="toolbar">
-  <input type="search" id="q" placeholder="Cari kode, misal RINDU 11">
-  <div class="chips" id="brandChips"></div>
-</section>
+  <div class="toolbar" id="toolbar">
+    <div class="series-wrap"><div class="series" id="series"></div></div>
+    <label class="sort">
+      Urutkan harga
+      <select id="sort">
+        <option value="asc">Terendah ke tertinggi</option>
+        <option value="desc">Tertinggi ke terendah</option>
+      </select>
+    </label>
+  </div>
 
-<main>
   <div class="grid" id="grid"></div>
-  <div class="empty" id="empty" hidden>Tidak ada produk yang cocok.</div>
 </main>
 
-<footer>Harga dapat berubah sewaktu-waktu. Hubungi kami untuk pemesanan dan minimal order.</footer>
-
-<div class="modal" id="modal" hidden>
-  <div class="sheet" role="dialog" aria-modal="true">
-    <div class="track" id="track"></div>
-    <div class="nav">
-      <button id="prev" aria-label="Sebelumnya">&#8249;</button>
-      <span class="counter" id="counter"></span>
-      <button id="next" aria-label="Berikutnya">&#8250;</button>
+<div class="overlay" id="overlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <img id="m-img" alt="">
+    <div class="body">
+      <button class="close" id="m-close" aria-label="Tutup">&times;</button>
+      <h2 id="m-kode"></h2>
+      <p class="price" id="m-harga"></p>
+      <div class="detail">
+        <div><span>Kategori</span><span id="m-kat"></span></div>
+        <div><span>Min. order</span><span id="m-min"></span></div>
+        <div><span>Pre-order</span><span id="m-pre"></span></div>
+        <div><span>Bahan</span><span id="m-bahan"></span></div>
+      </div>
+      <a class="wa" id="m-wa" target="_blank" rel="noopener">Tanyakan model ini via WhatsApp</a>
     </div>
-    <a class="wa" id="wa" target="_blank" rel="noopener">Tanya produk ini via WhatsApp</a>
-    <button class="close" id="close">Tutup</button>
   </div>
 </div>
 
+<footer>Diyanda Gallery &middot; Harga dapat berubah sewaktu-waktu</footer>
+
 <script>
-const EMBED = {"items": [{"kode": "AVIS 123", "brand": "AVIS", "harga": 1150, "ukuran": "12 X 22", "gambars": []}, {"kode": "AVIS 124", "brand": "AVIS", "harga": 1150, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1aOZNnr2nSzAgdWVg0ODHb-1rG2VTJQfN&sz=w1000"]}, {"kode": "AVIS 125", "brand": "AVIS", "harga": 1150, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1haufHiMAx7VzYVGnxpSEmA16lTqzIBrS&sz=w1000"]}, {"kode": "AVIS 126", "brand": "AVIS", "harga": 1150, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1HtaRAzou6TE3lkf3Y-1IXj3PrUGHO5Wf&sz=w1000"]}, {"kode": "AVIS 127", "brand": "AVIS", "harga": 1150, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=13qSCSL1Lj5EUIpSoa4zW1DebReVjQFzk&sz=w1000"]}, {"kode": "AVIS 128", "brand": "AVIS", "harga": 1150, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=10pmKchMnYp11WQRhx9fgPIeZV9kq851q&sz=w1000"]}, {"kode": "AVIS 129", "brand": "AVIS", "harga": 1150, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1XsKP20IPkGU5i-75PoYEx0ehew3kCsBK&sz=w1000"]}, {"kode": "AVIS 130", "brand": "AVIS", "harga": 1150, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=14-GhyBpVEImhfMMZpIs131Lj3JG7x-tl&sz=w1000"]}, {"kode": "AVIS 131", "brand": "AVIS", "harga": 1150, "ukuran": "14 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1SBmYYc4BbigHtUobEE7Y8hzStXuZJL2u&sz=w1000"]}, {"kode": "AVIS 132", "brand": "AVIS", "harga": 1150, "ukuran": "14 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1b6d5AjzVKAj825y_y2JoPX0c-gXAw-IJ&sz=w1000"]}, {"kode": "AVIS 133", "brand": "AVIS", "harga": 1200, "ukuran": "14 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1ChynVZLHMx6L8x1njDdhgaH5YExiuzkw&sz=w1000"]}, {"kode": "AVIS 134", "brand": "AVIS", "harga": 1200, "ukuran": "14 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1yqvF9XG_NNcdPE57nsE3FOPPphsPbHXH&sz=w1000"]}, {"kode": "AVIS 135", "brand": "AVIS", "harga": 1200, "ukuran": "14 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1C7Y57hr3prw3DsIfcJHByHqex69Qxr6t&sz=w1000"]}, {"kode": "AVIS 136", "brand": "AVIS", "harga": 1150, "ukuran": "14 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1Ke3entpMSqdndjM0thCxUOmoAP7qJ_jI&sz=w1000"]}, {"kode": "AVIS 137", "brand": "AVIS", "harga": 1250, "ukuran": "14 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1j2mpxXevUrUth59_ob_6UTjHGxfyha02&sz=w1000"]}, {"kode": "AVIS 138", "brand": "AVIS", "harga": 1250, "ukuran": "14 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1IGxsiOGLr9h1ACZR8AfWwKyX-LsUyxiy&sz=w1000"]}, {"kode": "CANTIK 100", "brand": "CANTIK", "harga": 1150, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1ftftCBazNwgEzZ1NIxu83A0LpeklvDya&sz=w1000"]}, {"kode": "CANTIK 101", "brand": "CANTIK", "harga": 1150, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1aBgemnjifnDuHwlDgtsP9g7n1_2wHvwT&sz=w1000"]}, {"kode": "CANTIK 102", "brand": "CANTIK", "harga": 1200, "ukuran": "13.5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1EEK4x29Ndd_nXlT3LTGoMRHx8zkwVFIz&sz=w1000"]}, {"kode": "CANTIK 103", "brand": "CANTIK", "harga": 1200, "ukuran": "13.5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1UFhIAdR92RFMTbEn7KhSWAfRx2SpCk1O&sz=w1000"]}, {"kode": "CANTIK 104", "brand": "CANTIK", "harga": 1200, "ukuran": "14.5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1KoTOgws7DbJc687ARigZ1Bw1noaNF_AL&sz=w1000"]}, {"kode": "CANTIK 105", "brand": "CANTIK", "harga": 1300, "ukuran": "13.5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=13K0jegRVwW9bPe9iHI5PRrZ52cDbv01J&sz=w1000"]}, {"kode": "CANTIK 106", "brand": "CANTIK", "harga": 1300, "ukuran": "13.5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1cCN_nOOQNi9vie5epDAVT3eOvTSvBTtP&sz=w1000"]}, {"kode": "CANTIK 107", "brand": "CANTIK", "harga": 1300, "ukuran": "14.5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1ukavxmhGkHqvD_WfPz0hFlh8o4PdXWrX&sz=w1000"]}, {"kode": "CANTIK 108", "brand": "CANTIK", "harga": 1200, "ukuran": "13.5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1px_6N0tqQWLtcn7jmYtLiuRxBMYvna7U&sz=w1000"]}, {"kode": "CANTIK 109", "brand": "CANTIK", "harga": 1200, "ukuran": "13.5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=14B1FL4zwfOd3y_LpHQmopfq73vVlWkOO&sz=w1000"]}, {"kode": "CANTIK 110", "brand": "CANTIK", "harga": 1200, "ukuran": "13.5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=16nAzF2Ek2mIek798kcftHj0tQkWI2BYF&sz=w1000"]}, {"kode": "CANTIK 111", "brand": "CANTIK", "harga": 1300, "ukuran": "14.5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1e1q8BJQRuC5eJK3SwEYLqUL9R0-Mh3Yo&sz=w1000"]}, {"kode": "CANTIK 112", "brand": "CANTIK", "harga": 1300, "ukuran": "13.5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=14nAzlex1HRa9soooRAkcuJzXYiuhPelM&sz=w1000"]}, {"kode": "CANTIK 113", "brand": "CANTIK", "harga": 1300, "ukuran": "14.5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=13U_b4uKwY7YUZ7PR2XfsTRT0J-6hKF7T&sz=w1000"]}, {"kode": "CANTIK 87", "brand": "CANTIK", "harga": 1350, "ukuran": "15 X 22", "gambars": ["https://drive.google.com/thumbnail?id=116CdEmACpEe9S6k7nQxiOfeNaA9bDdjI&sz=w1000"]}, {"kode": "CANTIK 88", "brand": "CANTIK", "harga": 1350, "ukuran": "15 X 22", "gambars": ["https://drive.google.com/thumbnail?id=17tefZtkNOClNyJBWajOee0OfrBJlVNQj&sz=w1000"]}, {"kode": "CANTIK 89", "brand": "CANTIK", "harga": 1350, "ukuran": "15 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1maUdj6KozptsokmlL9ycoXc5s98SjYvY&sz=w1000"]}, {"kode": "CANTIK 90", "brand": "CANTIK", "harga": 1350, "ukuran": "15 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1hrcMSiw0Xb9Pf_vYfbQKl5EZvdnuC-p_&sz=w1000"]}, {"kode": "CANTIK 91", "brand": "CANTIK", "harga": 1350, "ukuran": "15 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1n_nITamBg43NPogVsTpl0dkeYXdyg4Bl&sz=w1000"]}, {"kode": "CANTIK 92", "brand": "CANTIK", "harga": 1350, "ukuran": "13.5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1xBj6IIx60wVBfbECf-j95EOFA80J2eqa&sz=w1000"]}, {"kode": "CANTIK 93", "brand": "CANTIK", "harga": 1350, "ukuran": "13.5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1SsZlYwroOhcbpauk_JqxcXVxQAN-7o0H&sz=w1000"]}, {"kode": "CANTIK 94", "brand": "CANTIK", "harga": 1200, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1W8pK2Ir9Fd6HHCRTvo_AFi4AWI7TtPBq&sz=w1000"]}, {"kode": "CANTIK 95", "brand": "CANTIK", "harga": 1200, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1IfCuN7BjiKPwzSTaMv1UEI5uBq2jukMK&sz=w1000"]}, {"kode": "CANTIK 96", "brand": "CANTIK", "harga": 1200, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=12tIP2QZ-2Z1CPgjXsJUaA5tB5hRsedBl&sz=w1000"]}, {"kode": "CANTIK 97", "brand": "CANTIK", "harga": 1200, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1T0gtotp8z8TPC9QmdS5jyRKzSRMND9uL&sz=w1000"]}, {"kode": "CANTIK 98", "brand": "CANTIK", "harga": 1250, "ukuran": "12.5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1o7z0N3icMz98IGTOcNLnToBW0wGS1p6V&sz=w1000"]}, {"kode": "CANTIK 99", "brand": "CANTIK", "harga": 1250, "ukuran": "12.5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1lqOOWxaUDQE8BoBcQpBdGionU-pRrY-9&sz=w1000"]}, {"kode": "FALAH 122", "brand": "FALAH", "harga": 1250, "ukuran": "13.5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=18UiOAv7SkC0tJoBH_uEqtOeDCqZWZker&sz=w1000"]}, {"kode": "FALAH 123", "brand": "FALAH", "harga": 1250, "ukuran": "13.5 X 22", "gambars": []}, {"kode": "FALAH 124", "brand": "FALAH", "harga": 1250, "ukuran": "12.5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1QH6hBknuJitUyLUKAsblGnOEYubuA5cc&sz=w1000"]}, {"kode": "FALAH 125", "brand": "FALAH", "harga": 1250, "ukuran": "12.5 X 22", "gambars": []}, {"kode": "FALAH 126", "brand": "FALAH", "harga": 1300, "ukuran": "13 X 22", "gambars": []}, {"kode": "FALAH 127", "brand": "FALAH", "harga": 1250, "ukuran": "13 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1m1S5NiiBTqx6wOa1iFNOaW1H_KaKo_h1&sz=w1000"]}, {"kode": "FALAH 128", "brand": "FALAH", "harga": 1250, "ukuran": "11.5 X 22", "gambars": []}, {"kode": "FALAH 129", "brand": "FALAH", "harga": 1350, "ukuran": "15 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1bE_mE8ZEkbwHz6ZWM-cR7mhqqg9ElwyV&sz=w1000"]}, {"kode": "FALAH 130", "brand": "FALAH", "harga": 1350, "ukuran": "15 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1EswU0WSfAhciymoRaFfCI4uZm785kknE&sz=w1000"]}, {"kode": "FALAH 131", "brand": "FALAH", "harga": 1350, "ukuran": "15 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1uMmXhgoN2286Wjm8hsGUR07qy1DPP3Ij&sz=w1000"]}, {"kode": "FALAH 132", "brand": "FALAH", "harga": 1350, "ukuran": "15 X 22", "gambars": ["https://drive.google.com/thumbnail?id=12oYdwTOSwXRyLIO5Wa8UR4eoAFMoFyjK&sz=w1000"]}, {"kode": "FALAH 133", "brand": "FALAH", "harga": 1250, "ukuran": "12.5 X 22", "gambars": []}, {"kode": "FALAH 134", "brand": "FALAH", "harga": 1350, "ukuran": "15 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1ILv0udtEbwPkIwNrjQpMluYRYIJqL2DW&sz=w1000"]}, {"kode": "FALAH 135", "brand": "FALAH", "harga": 1200, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1CsCRq0fEMwSBczNIPfh4r1HDZO7eiYwF&sz=w1000"]}, {"kode": "FALAH 136", "brand": "FALAH", "harga": 1200, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1rOGWG3YPSvhws-KmxpFv1ugkM1hUlXvA&sz=w1000"]}, {"kode": "FALAH 137", "brand": "FALAH", "harga": 1200, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1-RrABD2PpKCLHxrNCETbeNq0PbYASWPw&sz=w1000"]}, {"kode": "FALAH 138", "brand": "FALAH", "harga": 1150, "ukuran": "11.5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1ZQob626MahdGpZWpiiKFVJ_42aJUCm0v&sz=w1000"]}, {"kode": "FALAH 139", "brand": "FALAH", "harga": 1150, "ukuran": "11.5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1eN9cVeVQ8T1_NG-QBWgqpSEzTc-mkoko&sz=w1000"]}, {"kode": "FALAH 140", "brand": "FALAH", "harga": 1150, "ukuran": "11.5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1dVWqQAV2Hzvt-0qiEAXfCrS1JnbwU4XN&sz=w1000"]}, {"kode": "FALAH 141", "brand": "FALAH", "harga": 1200, "ukuran": "11.5 X 22", "gambars": []}, {"kode": "FALAH 142", "brand": "FALAH", "harga": 1150, "ukuran": "12 X 22", "gambars": []}, {"kode": "FALAH 143", "brand": "FALAH", "harga": 1200, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1gyGCwVDfYiaz6ekrxR9b17noafymBkAy&sz=w1000"]}, {"kode": "FALAH 144", "brand": "FALAH", "harga": 1300, "ukuran": "14.5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1SZxHR99LDFQmsj4GLFcmaGiPXL6rNe4H&sz=w1000"]}, {"kode": "FALAH 145", "brand": "FALAH", "harga": 1300, "ukuran": "13.5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1srYqQm_yNX-GMaZaaZLrFEq_wG-bUp0L&sz=w1000"]}, {"kode": "FALAH 146", "brand": "FALAH", "harga": 1300, "ukuran": "13 X 22", "gambars": []}, {"kode": "FALAH 147", "brand": "FALAH", "harga": 1300, "ukuran": "14,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1F3mJAcrgIwx39nlA_BHgneUJTdYD1ZcQ&sz=w1000"]}, {"kode": "FALAH 148", "brand": "FALAH", "harga": 1300, "ukuran": "14,5 X 22", "gambars": []}, {"kode": "FALAH 149", "brand": "FALAH", "harga": 1300, "ukuran": "14,5 X 22", "gambars": []}, {"kode": "FALAH 150", "brand": "FALAH", "harga": 1300, "ukuran": "15 X 22", "gambars": []}, {"kode": "FALAH 151", "brand": "FALAH", "harga": 1200, "ukuran": "12 X 22", "gambars": []}, {"kode": "FALAH 152", "brand": "FALAH", "harga": 1200, "ukuran": "13,5 X 22", "gambars": []}, {"kode": "FALAH 153", "brand": "FALAH", "harga": 1200, "ukuran": "13,5 X 22", "gambars": []}, {"kode": "GS 000", "brand": "GS", "harga": 1250, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1XxsttKJPhS6dVmUwFbp1DjYWsMksww6z&sz=w1000"]}, {"kode": "GS 001", "brand": "GS", "harga": 1400, "ukuran": "14,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1qS4-MJAJvfn4V30YmbASrQOING-bBIA7&sz=w1000"]}, {"kode": "GS 002", "brand": "GS", "harga": 1400, "ukuran": "14,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=19rZSzFzqBs2-ozj0gmaRnl8KzBFX1juJ&sz=w1000"]}, {"kode": "GS 003", "brand": "GS", "harga": 1500, "ukuran": "15 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1LKofSGRFglRnQgVjQwsq08jENDLsm5FX&sz=w1000"]}, {"kode": "GS 004", "brand": "GS", "harga": 1500, "ukuran": "15 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1iFS9HYmJrPah8u3uzLeaBVmmaetB2PGt&sz=w1000"]}, {"kode": "GS 005", "brand": "GS", "harga": 1450, "ukuran": "14,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1tL8w3h7FVJjnR5YFyOVI97CUcDmQH43P&sz=w1000"]}, {"kode": "GS 006", "brand": "GS", "harga": 1450, "ukuran": "14,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1rGD5zd-vJ_odO365-Iw9kBtNvsZJtook&sz=w1000"]}, {"kode": "GS 007", "brand": "GS", "harga": 1500, "ukuran": "15,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1BsSsMm_uuulpobggAKBvoE-Q1MTINtTb&sz=w1000"]}, {"kode": "GS 008", "brand": "GS", "harga": 1450, "ukuran": "12,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1mBU3ckKZVhHa_h2Nye5rwlFp9pmX5mU6&sz=w1000"]}, {"kode": "GS 009", "brand": "GS", "harga": 2200, "ukuran": "15,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1QZDoL0nzUNm0fthmMkXkQ4_RMpJUCF4q&sz=w1000"]}, {"kode": "GS 010", "brand": "GS", "harga": 2200, "ukuran": "15,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1nOMGc5BHdrmk97eZJRNr6Y_YXTWFhxEe&sz=w1000"]}, {"kode": "GS 011", "brand": "GS", "harga": 1250, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1Y18VlAEMK178HdpFYOMMTwiQ2Ynlfu9v&sz=w1000"]}, {"kode": "GS 012", "brand": "GS", "harga": 1200, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=12QF87JCg0rNo3eB9l_274Wv5Yj44rwX7&sz=w1000"]}, {"kode": "GS 013", "brand": "GS", "harga": 1250, "ukuran": "12,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1hP7sy0QiTzWmxWjEkqlKcN4eJQ111fO0&sz=w1000"]}, {"kode": "GS 014", "brand": "GS", "harga": 1400, "ukuran": "14,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1HzcNOzVb1ZLWtNRune3HUi1XcShrggnW&sz=w1000"]}, {"kode": "GS 015", "brand": "GS", "harga": 1400, "ukuran": "14,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1reMz8cxe8Lw0f2hqXSyPpSWcCoH3thlY&sz=w1000"]}, {"kode": "GS 016", "brand": "GS", "harga": 1450, "ukuran": "14,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1owFIW0mksTbyRObJNdjTV6ZCuV8gmhyn&sz=w1000"]}, {"kode": "GS 017", "brand": "GS", "harga": 1450, "ukuran": "14,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1XekljP9yNoTIPYv877EcOOZFILg3AIw6&sz=w1000"]}, {"kode": "GS 018", "brand": "GS", "harga": 1450, "ukuran": "14,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1VacfvqV5Vfm1BeFmmT5EBR5qC1_99eNP&sz=w1000"]}, {"kode": "GS 019", "brand": "GS", "harga": 1450, "ukuran": "14,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1maJuI9XXsKHiUT7T1BAY_VWSzih4Q1t6&sz=w1000"]}, {"kode": "GS 020", "brand": "GS", "harga": 1450, "ukuran": "15 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1mgakANZ4ujSZBLQ99ZwwS9ehAWea7_jJ&sz=w1000"]}, {"kode": "GS 021", "brand": "GS", "harga": 1500, "ukuran": "15,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1PRu-cqwbV2ENpVurGU10PQSLVgvJrLYs&sz=w1000"]}, {"kode": "GS 022", "brand": "GS", "harga": 1150, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1r3B3ZjRGfhmPz7ki-TARLiREJWP-jmpB&sz=w1000"]}, {"kode": "GS 023", "brand": "GS", "harga": 1150, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1ceJe0FGfafvTgEX9Z0_-jwJZntaZideM&sz=w1000"]}, {"kode": "GS 024", "brand": "GS", "harga": 1250, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1Ua9kgy5Bwpq2EC69F8QoEH9P3y3r3nTS&sz=w1000"]}, {"kode": "GS 025", "brand": "GS", "harga": 1250, "ukuran": "12,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1RNCik_gVxjNLTEwFD-rvceKChsHkPadC&sz=w1000"]}, {"kode": "GS 026", "brand": "GS", "harga": 1400, "ukuran": "14 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1o3xAlSWjWJkDNaV7YCmp-ru7pEhmkAAO&sz=w1000"]}, {"kode": "GS 027", "brand": "GS", "harga": 1450, "ukuran": "14,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1ewC0YLUAEVIu2HjQyEv1RVfIytUp0HXX&sz=w1000"]}, {"kode": "GS 028", "brand": "GS", "harga": 1450, "ukuran": "14,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1pVw31pp5WvnNf9r-gCVSG-30qw_C7gRq&sz=w1000"]}, {"kode": "GS 029", "brand": "GS", "harga": 1450, "ukuran": "14,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1mbh9HavGBCSG7jfUWftibWNt1ntgh0A-&sz=w1000"]}, {"kode": "GS 030", "brand": "GS", "harga": 1450, "ukuran": "15 X 22", "gambars": ["https://drive.google.com/thumbnail?id=10TKhZHDMANCjIWGdjcgTwe5fEJTGDAqX&sz=w1000"]}, {"kode": "GS 031", "brand": "GS", "harga": 1500, "ukuran": "15,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1aPOM-_tWboXpC8g0sUArZ2FxmdVQmp4t&sz=w1000"]}, {"kode": "GS 032", "brand": "GS", "harga": 2200, "ukuran": "15,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1WRlNxAJut8XoawKQrQT_HQE35Gp4rNdo&sz=w1000"]}, {"kode": "GS 033", "brand": "GS", "harga": 1250, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1IM-9Ar5Yc8D-A4_dwX8e9rnr4RsrbcYJ&sz=w1000"]}, {"kode": "GS 034", "brand": "GS", "harga": 1250, "ukuran": "14 X 30", "gambars": ["https://drive.google.com/thumbnail?id=1_GWpmkCutDAJdOeAIz4zjpkjftw8RKhJ&sz=w1000"]}, {"kode": "GS 035", "brand": "GS", "harga": 1250, "ukuran": "12,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1mX_d9xssoPvgjikSjcZUUswncbqM0hru&sz=w1000"]}, {"kode": "GS 036", "brand": "GS", "harga": 1450, "ukuran": "14,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1X3JcIDwCkJPP3yU0hlGRbq4p1BCDctrZ&sz=w1000"]}, {"kode": "GS 037", "brand": "GS", "harga": 1450, "ukuran": "14,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1HMKwG3LpNS4FG5NEDLx5OTgbFoS5JLLi&sz=w1000"]}, {"kode": "GS 038", "brand": "GS", "harga": 1500, "ukuran": "15,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1Kicbccb-JGdE8yYff1k--3jA-XuUBvpm&sz=w1000"]}, {"kode": "HC 179", "brand": "HC", "harga": 1250, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1JnIkvsucr4aat5_4HRYdJeslTgsM1mJ5&sz=w1000"]}, {"kode": "HC 180", "brand": "HC", "harga": 1250, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1NntNAGe3svhkOBBgH97-P6MEq_64Th5C&sz=w1000"]}, {"kode": "HC 181", "brand": "HC", "harga": 1300, "ukuran": "15 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1_Ocn4y2xVdclt-MFCfguvDL0Is0zE4Ch&sz=w1000"]}, {"kode": "HC 182", "brand": "HC", "harga": 1300, "ukuran": "15 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1j6L4Q7aSv9BQklXnw1pzkHfGfDpJVD16&sz=w1000"]}, {"kode": "HC 183", "brand": "HC", "harga": 1300, "ukuran": "15 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1i7Qa1JaUg-g_6Iu-_eASe2HB1gTrz-9j&sz=w1000"]}, {"kode": "HC 184", "brand": "HC", "harga": 1300, "ukuran": "15 X 22", "gambars": ["https://drive.google.com/thumbnail?id=18ROerV7yO2lmhRqrz60r3-olAok_y4-V&sz=w1000"]}, {"kode": "HC 185", "brand": "HC", "harga": 1150, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1wU4cBqmhF8wd_VrZbnTOEM4qdmrYuNAI&sz=w1000"]}, {"kode": "HC 186", "brand": "HC", "harga": 1150, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1_VKmmQC9GSuevcldt-_szk30TNOAo6Hk&sz=w1000"]}, {"kode": "HC 187", "brand": "HC", "harga": 1150, "ukuran": "11 X 22", "gambars": []}, {"kode": "HC 188", "brand": "HC", "harga": 1150, "ukuran": "11 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1Hfm_mmhJ0LOtTK9D77k4oc4xI4HXXUyV&sz=w1000"]}, {"kode": "HC 189", "brand": "HC", "harga": 1150, "ukuran": "11 X 22", "gambars": []}, {"kode": "HC 190", "brand": "HC", "harga": 1150, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1zjVq3_M8MjFkfNu0wcYbeumZ3znY0P0q&sz=w1000"]}, {"kode": "HC 191", "brand": "HC", "harga": 1150, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1Vbqqzik46z4kys8iLmPnKSfddpPpwH9y&sz=w1000"]}, {"kode": "HC 192", "brand": "HC", "harga": 1150, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1B3_i4pzzb9bfZ-egA8BqOhCWWVhq9QOW&sz=w1000"]}, {"kode": "HC 193", "brand": "HC", "harga": 1150, "ukuran": "11 X 22", "gambars": ["https://drive.google.com/thumbnail?id=18nj_rpL-7YYHuXxrHjEAnqUZ5MXdANbq&sz=w1000"]}, {"kode": "HC 194", "brand": "HC", "harga": 1150, "ukuran": "11 X 22", "gambars": ["https://drive.google.com/thumbnail?id=19ntkmqyCVd65OHolhCiIBT8eSpcZKMMM&sz=w1000"]}, {"kode": "HC 195", "brand": "HC", "harga": 1150, "ukuran": "11 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1_tczMnOOyxqjlWl_Xc4O4nsEoszKWmUD&sz=w1000"]}, {"kode": "HC 196", "brand": "HC", "harga": 1200, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=15KNrcN3JPnPx-kCeOFDI9l5sqA7ar0nV&sz=w1000"]}, {"kode": "HC 197", "brand": "HC", "harga": 1200, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1Go5tAqTMdNVO7tsm7EFeWxtB7gkw5l5a&sz=w1000"]}, {"kode": "HC 198", "brand": "HC", "harga": 1200, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1vzjNuhpCiuKDqHNhkF7Hj37DbErr30Yn&sz=w1000"]}, {"kode": "HC 199", "brand": "HC", "harga": 1150, "ukuran": "14 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1auQRn5zgvEH2WddjB_IS03aBxdjRFqLG&sz=w1000"]}, {"kode": "HC 200", "brand": "HC", "harga": 1150, "ukuran": "14 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1npZLSqh-tYeYsjJSAENV0XB0d8qAByAp&sz=w1000"]}, {"kode": "HC 201", "brand": "HC", "harga": 1200, "ukuran": "14 X 22", "gambars": []}, {"kode": "HC 202", "brand": "HC", "harga": 1200, "ukuran": "14 X 22", "gambars": []}, {"kode": "HC 203", "brand": "HC", "harga": 1300, "ukuran": "14,5 X 22", "gambars": []}, {"kode": "HC 204", "brand": "HC", "harga": 1300, "ukuran": "14,5 X 22", "gambars": []}, {"kode": "HC 205", "brand": "HC", "harga": 1250, "ukuran": "14,5 X 22", "gambars": []}, {"kode": "HC 206", "brand": "HC", "harga": 1200, "ukuran": "14 X 22", "gambars": ["https://drive.google.com/thumbnail?id=14S4NmRfvvzkk588OckmTl_rHx1U-zphF&sz=w1000"]}, {"kode": "HC 207", "brand": "HC", "harga": 1150, "ukuran": "14 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1mPTuhxxN1YeYA76sEAqgNAUCG7sohTk7&sz=w1000"]}, {"kode": "HC 208", "brand": "HC", "harga": 1300, "ukuran": "14 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1EmrWqVSr19Pt4RAN1GB_BgOtezHSK-FB&sz=w1000"]}, {"kode": "HC 209", "brand": "HC", "harga": 1300, "ukuran": "14 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1lO5IFkBAOmt0k8cCjVfxvjavrUKf5uts&sz=w1000"]}, {"kode": "HC 210", "brand": "HC", "harga": 1300, "ukuran": "15 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1dSY6K6PklhAvS8NAJJtrS8wADB9YpW1t&sz=w1000"]}, {"kode": "HC 211", "brand": "HC", "harga": 1300, "ukuran": "14,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1ff7yBxddxSXlsmrpFJo-wPd9nluM1wpE&sz=w1000"]}, {"kode": "HEPI 011", "brand": "HEPI", "harga": 1200, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=104zc44WsHxBXrcRHnL8NZCKL6wBy2A3X&sz=w1000"]}, {"kode": "HEPI 012", "brand": "HEPI", "harga": 1200, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1Sx1vecuymiKfD7VYjMv5ZEOCgJsq1k2w&sz=w1000"]}, {"kode": "HEPI 013", "brand": "HEPI", "harga": 1200, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1QLt1BudjkiJW53pIA138Y1Puias65YC5&sz=w1000"]}, {"kode": "HEPI 014", "brand": "HEPI", "harga": 1250, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1QBjaFoIY_W04_OghV_WC6jgTDKkCdd5V&sz=w1000"]}, {"kode": "HEPI 015", "brand": "HEPI", "harga": 1250, "ukuran": "15,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1cszuM2w9DZKcbjvhWuKNSLx2qmR6Ne48&sz=w1000"]}, {"kode": "HEPI 016", "brand": "HEPI", "harga": 1300, "ukuran": "13 X 22", "gambars": ["https://drive.google.com/thumbnail?id=11ol83Q4VA8C6GQh4p8sz_y_C0G6GBnIG&sz=w1000"]}, {"kode": "HEPI 018", "brand": "HEPI", "harga": 1150, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1S-xW-2W1bTbcH0_sU50UcaUKVqv9jm0s&sz=w1000"]}, {"kode": "HEPI 019", "brand": "HEPI", "harga": 1150, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1wGVEDK9ohooYMcyQaMmUBdoB2XhHcmGP&sz=w1000"]}, {"kode": "HEPI 020", "brand": "HEPI", "harga": 1250, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1Y5gQg6AX8EjsY7qAYWaOf218R_ddK1Rl&sz=w1000"]}, {"kode": "HEPI 021", "brand": "HEPI", "harga": 1300, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1aOmcyCz-MWI9QYPRIN2qYsUtgHu_3XPf&sz=w1000"]}, {"kode": "HEPI 022", "brand": "HEPI", "harga": 1300, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1qo9kxbR6PNOigeW5hW1jsFP6x8b2k2TV&sz=w1000"]}, {"kode": "HEPI 023", "brand": "HEPI", "harga": 1250, "ukuran": "14,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1d6bHwUUQsAxkV8MBiGLNbRUEGLWxTxcB&sz=w1000"]}, {"kode": "HEPI 024", "brand": "HEPI", "harga": 1250, "ukuran": "14,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1Kfr5JMsugcYVeJIqRfHvaAPZYKtG5c6F&sz=w1000"]}, {"kode": "HEPI 025", "brand": "HEPI", "harga": 1250, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1wmKOv8JpXHTRJEKJz08-9gTMjEObXppH&sz=w1000"]}, {"kode": "HEPI 026", "brand": "HEPI", "harga": 1200, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1X3DXhiHAwBeDWZoeQ77Ut2ge1x9KVBQs&sz=w1000"]}, {"kode": "HEPI 027", "brand": "HEPI", "harga": 1200, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1uIOJqWYrkpTXszQ6QTeED48BsmU3i3Lt&sz=w1000"]}, {"kode": "HEPI 028", "brand": "HEPI", "harga": 1200, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1WKVwJ3wfENOpPsMwLJyfy71XEy4OfA8_&sz=w1000"]}, {"kode": "HEPI 031", "brand": "HEPI", "harga": 1200, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1l2XlV0KqvZVa7fbFHuO8ujtAolNKzz5b&sz=w1000"]}, {"kode": "HEPI 032", "brand": "HEPI", "harga": 1200, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1tsbzR6pnInrwMj_FSfuYG4nxwWpOm9Hg&sz=w1000"]}, {"kode": "HEPI 033", "brand": "HEPI", "harga": 1200, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1w-P8BhihW_ODZcrJQVWM6-6pdVk2-dMg&sz=w1000"]}, {"kode": "HEPI 034", "brand": "HEPI", "harga": 1300, "ukuran": "15,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1s_7fV9tQ7BkhTZSBu0X6XeO_xKUOJBWe&sz=w1000"]}, {"kode": "HEPI 035", "brand": "HEPI", "harga": 1300, "ukuran": "14,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1y54sf0v7QYu-rWZbJj_dDO7kx4Bsxd9J&sz=w1000"]}, {"kode": "JAGO 69", "brand": "JAGO", "harga": 1300, "ukuran": "13,5 X 22", "gambars": []}, {"kode": "JAGO 70", "brand": "JAGO", "harga": 1300, "ukuran": "13,5 X 23", "gambars": []}, {"kode": "JAGO 71", "brand": "JAGO", "harga": 1250, "ukuran": "13,5 X 24", "gambars": []}, {"kode": "JAGO 72", "brand": "JAGO", "harga": 1200, "ukuran": "12 X 22", "gambars": []}, {"kode": "JAGO 73", "brand": "JAGO", "harga": 1250, "ukuran": "12,5 X 22", "gambars": []}, {"kode": "JAGO 74", "brand": "JAGO", "harga": 1250, "ukuran": "12,5 X 22", "gambars": []}, {"kode": "JAGO 75", "brand": "JAGO", "harga": 1250, "ukuran": "13 X 22", "gambars": []}, {"kode": "JAGO 76", "brand": "JAGO", "harga": 1250, "ukuran": "13 X 22", "gambars": []}, {"kode": "JAGO 77", "brand": "JAGO", "harga": 1200, "ukuran": "14 X 22", "gambars": []}, {"kode": "JAGO 78", "brand": "JAGO", "harga": 1150, "ukuran": "14 X 22", "gambars": []}, {"kode": "JAGO 79", "brand": "JAGO", "harga": 1200, "ukuran": "14 X 22", "gambars": []}, {"kode": "JAGO 80", "brand": "JAGO", "harga": 1150, "ukuran": "14 X 22", "gambars": []}, {"kode": "JAGO 81", "brand": "JAGO", "harga": 1250, "ukuran": "13 X 22", "gambars": []}, {"kode": "JAGO 82", "brand": "JAGO", "harga": 1150, "ukuran": "11,5 X 22", "gambars": []}, {"kode": "JAGO 83", "brand": "JAGO", "harga": 1150, "ukuran": "11,5 X 22", "gambars": []}, {"kode": "JAGO 84", "brand": "JAGO", "harga": 1250, "ukuran": "14 X 22", "gambars": []}, {"kode": "JAGO 85", "brand": "JAGO", "harga": 1200, "ukuran": "14 X 22", "gambars": []}, {"kode": "KANGEN 01", "brand": "KANGEN", "harga": 1200, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1zeymaMJ5KdsjhxbnVLLCR_OUpD2vw53L&sz=w1000"]}, {"kode": "KANGEN 02", "brand": "KANGEN", "harga": 1200, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1YPdTd3nIfBmOV4Y4LpBakZgp4VAHHezJ&sz=w1000"]}, {"kode": "KANGEN 03", "brand": "KANGEN", "harga": 1200, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1VBNiS5S4qT1bG3wbsnGA86vPq83bmhj9&sz=w1000"]}, {"kode": "KANGEN 04", "brand": "KANGEN", "harga": 1250, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1G5a1_FCBnFR4Bp1axE2ylUG4RZuAuPQ2&sz=w1000"]}, {"kode": "KANGEN ENV 01", "brand": "KANGEN ENV", "harga": 1250, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1C-VVm6ZSUb4LcOLMu0Hmc_Hxl8DC3A9L&sz=w1000"]}, {"kode": "KANGEN ENV 02", "brand": "KANGEN ENV", "harga": 1250, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1KtRAA1gu9-jBOiTcWsV-J67-sz5kQftz&sz=w1000"]}, {"kode": "KANGEN ENV 03", "brand": "KANGEN ENV", "harga": 1250, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1pCCFbPIwL-LWfrs0TIS0Y2t1Ocq-s6Sp&sz=w1000"]}, {"kode": "KANGEN ENV 04", "brand": "KANGEN ENV", "harga": 1250, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=16VBKkOh9YKdL51HB1w1Ndeg2bJWRBJJS&sz=w1000"]}, {"kode": "KANGEN ENV 05", "brand": "KANGEN ENV", "harga": 1250, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=15TdkNcQI_rFNpG_f2xm0JViNAwzeBkVq&sz=w1000"]}, {"kode": "KANGEN ENV 06", "brand": "KANGEN ENV", "harga": 1250, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1-3bStWrcKa4i59n7Nd5pdt98WCIayIYT&sz=w1000"]}, {"kode": "KANGEN LITE 01", "brand": "KANGEN LITE", "harga": 1150, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=17gB5qVrJdrHumZBEsrGfce-ZdmwhEUej&sz=w1000"]}, {"kode": "KANGEN LITE 02", "brand": "KANGEN LITE", "harga": 1150, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1Qvf2Uw5ImWh4EuofKkXnJs93NTd2oKfr&sz=w1000"]}, {"kode": "KASIH 01", "brand": "KASIH", "harga": 1200, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=177BYKF_hzna8cGpC45C94NqTzjb2OQS8&sz=w1000"]}, {"kode": "KASIH 02", "brand": "KASIH", "harga": 1200, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1K80SDaWrR3CbwRBdKReoA9cKI6dgxz2V&sz=w1000"]}, {"kode": "KASIH 03", "brand": "KASIH", "harga": 1200, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1KIkKyXJStZwKAn0TvSHCmvKPQOj5gwuF&sz=w1000"]}, {"kode": "KASIH 04", "brand": "KASIH", "harga": 1200, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1S-bi9joSWLeahxpYadEemN54XsYCaJHE&sz=w1000"]}, {"kode": "KASIH 05", "brand": "KASIH", "harga": 1200, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1BDIGusBNsghbiAaOjfGAdP1zg4CHt_h-&sz=w1000"]}, {"kode": "KASIH 06", "brand": "KASIH", "harga": 1200, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1hNgdY1cLVGfU6p6VwUG_OP-58e50icz1&sz=w1000"]}, {"kode": "KASIH 07", "brand": "KASIH", "harga": 1200, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1GR8p-j1vWubszGy5oSPcAvBeQyPYA01k&sz=w1000"]}, {"kode": "KASIH 08", "brand": "KASIH", "harga": 1200, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1bLtfqpLMI1awSojH7VGlx_yua5tOtJSP&sz=w1000"]}, {"kode": "KASIH 09", "brand": "KASIH", "harga": 1200, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1842whz2zLCWZvHqUC-328Y1N76GkyxU2&sz=w1000"]}, {"kode": "KASIH 10", "brand": "KASIH", "harga": 1200, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1fmNSMlHqeX1MM1WiNMUck3MVoZrAHu1y&sz=w1000"]}, {"kode": "KASIH 11", "brand": "KASIH", "harga": 1200, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=136GOS9ege52CN7OSTAO5HVeEDwcHhExz&sz=w1000"]}, {"kode": "KASIH 12", "brand": "KASIH", "harga": 1200, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1JfYwObGpat5AXLZKnnZ4MnWgHlhr8iG3&sz=w1000"]}, {"kode": "KASIH AMP 01", "brand": "KASIH AMP", "harga": 1800, "ukuran": "14 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1BLGXLDCwE-CmA8Qu7Lpij3d2qFygZRgR&sz=w1000"]}, {"kode": "KASIH ENV 01", "brand": "KASIH ENV", "harga": 1250, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=13DytRvBYQvrlITeeeQfhdzYfkIq2SaXC&sz=w1000"]}, {"kode": "KASIH ENV 02", "brand": "KASIH ENV", "harga": 1250, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1h04nBBmcRxtbt64SQqPukRSC6_dLOMx8&sz=w1000"]}, {"kode": "KASIH ENV 03", "brand": "KASIH ENV", "harga": 1250, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1VDye5w5sNeRb1sAcdgnmusmCyOV6mp9z&sz=w1000"]}, {"kode": "KASIH ENV 04", "brand": "KASIH ENV", "harga": 1250, "ukuran": "12,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1YpQirI0inYHQ6_lMiaER7x0N5CyVlsq3&sz=w1000"]}, {"kode": "KASIH LITE 01", "brand": "KASIH LITE", "harga": 1150, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1kLF4DNYDanEgigQvfpgmTJSdiI3LWGEG&sz=w1000"]}, {"kode": "KASIH LITE 02", "brand": "KASIH LITE", "harga": 1150, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1LvCQJJKjgfH7jfKq29OvzSzn7ZnKnizj&sz=w1000"]}, {"kode": "KASIH LITE 03", "brand": "KASIH LITE", "harga": 1150, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1Nx-IQQVanIz2vnnzs_Jr93IvIV06KyEc&sz=w1000"]}, {"kode": "KASIH LITE 04", "brand": "KASIH LITE", "harga": 1150, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1PgvUj72d2kTmVBjSVcyoGq9kHys0jENP&sz=w1000"]}, {"kode": "KASIH LITE 05", "brand": "KASIH LITE", "harga": 1150, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1lwvY4zrEY-Rr-oOaycBmadrZhkPQSAXa&sz=w1000"]}, {"kode": "KASIH LITE 06", "brand": "KASIH LITE", "harga": 1150, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=18fXAdpbOFtmes5Fn5L1z0FDmv8OXoj2a&sz=w1000"]}, {"kode": "KASIH MF 01", "brand": "KASIH MF", "harga": 1300, "ukuran": "13 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1TB7yk8B4DsBD1JsxegM51pGPyfXa9599&sz=w1000"]}, {"kode": "MALIKA 1", "brand": "MALIKA", "harga": 1150, "ukuran": "12 X 22", "gambars": []}, {"kode": "MALIKA 2", "brand": "MALIKA", "harga": 1150, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1vPGBlvuMWXnwet4Vv-eAnXwNBzfBJ5F6&sz=w1000"]}, {"kode": "MALIKA 3", "brand": "MALIKA", "harga": 1150, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1EUsbmvUcj68ibUe_liD7w_nOAcaPyNNq&sz=w1000"]}, {"kode": "MALIKA 4", "brand": "MALIKA", "harga": 1150, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1ZDIC3SWTGMsjnnIw8v4nrecY89D51Ekj&sz=w1000"]}, {"kode": "MALIKA 5", "brand": "MALIKA", "harga": 1150, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1fOdspDoT8ke_uU3SyFo5x7zi2xuKNKBU&sz=w1000"]}, {"kode": "MALIQ 100", "brand": "MALIQ", "harga": 1300, "ukuran": "15 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1hQrmQEHDxRKB-M6NPwIZDgF681aU_RSr&sz=w1000"]}, {"kode": "MALIQ 101", "brand": "MALIQ", "harga": 1150, "ukuran": "11,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1YgNzboBLJqBvxiK1noSJQzRXdvpK1Oke&sz=w1000"]}, {"kode": "MALIQ 102", "brand": "MALIQ", "harga": 1150, "ukuran": "11,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1zBG8DcuEHSXvWDQ0ulCD9RdIXytX_OGf&sz=w1000"]}, {"kode": "MALIQ 103", "brand": "MALIQ", "harga": 1150, "ukuran": "11,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1meR6i6N4B3tOPuxuuU8eu2dzo8YoHP0G&sz=w1000"]}, {"kode": "MALIQ 104", "brand": "MALIQ", "harga": 1150, "ukuran": "11,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1aZdqfM-hfUG2z5akkAUxbUCYeHxRGUNs&sz=w1000"]}, {"kode": "MALIQ 105", "brand": "MALIQ", "harga": 1150, "ukuran": "11,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1Nj9C00pjRoCH5xb4UAqqxADQCO9MP3dD&sz=w1000"]}, {"kode": "MALIQ 106", "brand": "MALIQ", "harga": 1300, "ukuran": "15 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1jF84d91k18C8pTVkSPbNipw_1xYk-xM6&sz=w1000"]}, {"kode": "MALIQ 107", "brand": "MALIQ", "harga": 1300, "ukuran": "15 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1ctNcBFzuRqIk4LveYp5sL-ZpT5PQQZit&sz=w1000"]}, {"kode": "MALIQ 108", "brand": "MALIQ", "harga": 1200, "ukuran": "14 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1ayV2PxC7QhdprTeyKt_jpNQHk0G02srE&sz=w1000"]}, {"kode": "MALIQ 109", "brand": "MALIQ", "harga": 1200, "ukuran": "14 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1ucQvxnPJVFHqQDqms5FG3dj0-vOuCE1i&sz=w1000"]}, {"kode": "MALIQ 110", "brand": "MALIQ", "harga": 1300, "ukuran": "14 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1ahz9fjTP0RaRbTkVmOjAr5dmiTNs4rf3&sz=w1000"]}, {"kode": "MALIQ 111", "brand": "MALIQ", "harga": 1300, "ukuran": "14,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1tQwsIV3DwFxSmbMZsF5lGmJxLO9zSpAj&sz=w1000"]}, {"kode": "MALIQ 112", "brand": "MALIQ", "harga": 1300, "ukuran": "14,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1WKX-0i7JGiebLdZw1nbaNZx9aftuWL2f&sz=w1000"]}, {"kode": "MALIQ 113", "brand": "MALIQ", "harga": 1150, "ukuran": "11,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=13gIMC5AFFbXSQjdjcmbYsB5ipGX7vwzC&sz=w1000"]}, {"kode": "MALIQ 114", "brand": "MALIQ", "harga": 1150, "ukuran": "11,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1Co-82o5BKs--ywtI5o0gUKGhUrtNAYiM&sz=w1000"]}, {"kode": "MALIQ 115", "brand": "MALIQ", "harga": 1150, "ukuran": "11,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1B3tsm89vDZoKjvDO0gRfYZ_tgEXQXMZg&sz=w1000"]}, {"kode": "MALIQ 116", "brand": "MALIQ", "harga": 1200, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1hzzkqxTqPehmPYA6XlEctFJ7Ky-M53qy&sz=w1000"]}, {"kode": "MALIQ 117", "brand": "MALIQ", "harga": 1200, "ukuran": "13,5 X 23", "gambars": ["https://drive.google.com/thumbnail?id=1dUmegnTmPddUarPkrNr8UOnPmHPn3pND&sz=w1000"]}, {"kode": "MALIQ 89", "brand": "MALIQ", "harga": 1250, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1JsPAV5-UBvF-ZDyChQivbNRLiZUR_siu&sz=w1000"]}, {"kode": "MALIQ 90", "brand": "MALIQ", "harga": 1300, "ukuran": "15 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1o97KZSr3FN9gIG4HC5NB7hOSzUJjTZwu&sz=w1000"]}, {"kode": "MALIQ 91", "brand": "MALIQ", "harga": 1300, "ukuran": "15 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1fw0eYJ2NZdDxvyYNDupGesbg5h9JI-jy&sz=w1000"]}, {"kode": "MALIQ 92", "brand": "MALIQ", "harga": 1300, "ukuran": "15 X 22", "gambars": ["https://drive.google.com/thumbnail?id=17wnlPHvkLU39UsweihxHT7y4S4O6eAtr&sz=w1000"]}, {"kode": "MALIQ 93", "brand": "MALIQ", "harga": 1300, "ukuran": "15 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1gJ1aSEqnkMKgU2xCdTpr33q4EF_Cninf&sz=w1000"]}, {"kode": "MALIQ 94", "brand": "MALIQ", "harga": 1300, "ukuran": "15 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1y7CLofVM5D5dN8ZB6pXa399EQceUc-RA&sz=w1000"]}, {"kode": "MALIQ 95", "brand": "MALIQ", "harga": 1200, "ukuran": "11,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1pKpMzToM_DOZ1Fpq7y11paR8FXvdEC-R&sz=w1000"]}, {"kode": "MALIQ 96", "brand": "MALIQ", "harga": 1200, "ukuran": "11,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1Wsc_a0kRUUC_zl6CGxxOYEXsQ0VVlDzA&sz=w1000"]}, {"kode": "MALIQ 97", "brand": "MALIQ", "harga": 1200, "ukuran": "11,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1qU0T_ZI1dGEz1rFlDH7HJvQ-hBDaQ1r1&sz=w1000"]}, {"kode": "MALIQ 98", "brand": "MALIQ", "harga": 1200, "ukuran": "11,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1jmDijN64VZMcSW533P3VaLy3yyumpYfF&sz=w1000"]}, {"kode": "MALIQ 99", "brand": "MALIQ", "harga": 1300, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1Hlc3fh-LUGBFNuj3LzrHziOiNZ_d9G2Z&sz=w1000"]}, {"kode": "NADA 01", "brand": "NADA", "harga": 1250, "ukuran": "12,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1naTWj7VjIZ9x6Pn2vUd64DRXKxZpp9sG&sz=w1000"]}, {"kode": "NADA 02", "brand": "NADA", "harga": 1250, "ukuran": "12,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1INHunQlK2FymCVdX5DjMiPhPSpkAdGEA&sz=w1000"]}, {"kode": "NADA 03", "brand": "NADA", "harga": 1200, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1tZAUe5yUWGwm4gY4Z3khb19Z1hEUr-yF&sz=w1000"]}, {"kode": "NADA 04", "brand": "NADA", "harga": 1200, "ukuran": "13 X 22", "gambars": []}, {"kode": "NADA 05", "brand": "NADA", "harga": 1200, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1XRjYtwVkaJS7b8DaQCYWVDfKNQisrkuy&sz=w1000"]}, {"kode": "NADA 06", "brand": "NADA", "harga": 1200, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=18mYsUfHwK-ICtCTnqXhzHtOwJPGWi6Ce&sz=w1000"]}, {"kode": "RINDU 01", "brand": "RINDU", "harga": 1400, "ukuran": "14 X 22", "gambars": []}, {"kode": "RINDU 02", "brand": "RINDU", "harga": 1400, "ukuran": "14 X 22", "gambars": []}, {"kode": "RINDU 03", "brand": "RINDU", "harga": 1400, "ukuran": "14 X 22", "gambars": []}, {"kode": "RINDU 04", "brand": "RINDU", "harga": 1400, "ukuran": "14 X 22", "gambars": []}, {"kode": "RINDU 05", "brand": "RINDU", "harga": 1200, "ukuran": "14 X 22", "gambars": []}, {"kode": "RINDU 06", "brand": "RINDU", "harga": 1200, "ukuran": "14 X 22", "gambars": []}, {"kode": "RINDU 07", "brand": "RINDU", "harga": 1200, "ukuran": "14 X 22", "gambars": []}, {"kode": "RINDU 08", "brand": "RINDU", "harga": 1200, "ukuran": "14 X 22", "gambars": []}, {"kode": "RINDU 09", "brand": "RINDU", "harga": 1400, "ukuran": "14 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1AqGgiXbTmRwt2ltBbnyNm5l1D-XdDbj_&sz=w1000"]}, {"kode": "RINDU 10", "brand": "RINDU", "harga": 1400, "ukuran": "14 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1AW4ENNeTfRMOZ1nEUgIs4g5vpZVmRI_I&sz=w1000"]}, {"kode": "RINDU 11", "brand": "RINDU", "harga": 1400, "ukuran": "14 X 22", "gambars": ["https://drive.google.com/thumbnail?id=10pE3Paez8onGpoyUNNAjUNfeAMyYCJUQ&sz=w1000"]}, {"kode": "RINDU 12", "brand": "RINDU", "harga": 1200, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1AxKCJCfK-nl9rdNaa2v_LsP0LJoTt2rH&sz=w1000"]}, {"kode": "RINDU 13", "brand": "RINDU", "harga": 1200, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1fnWjb7_u_exug6gGnup_RvhUq-1Sm-Cv&sz=w1000"]}, {"kode": "RINDU 14", "brand": "RINDU", "harga": 1200, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1gJ3b_BWATGVClO6O8GWDGVERVW2u1Ak2&sz=w1000"]}, {"kode": "RINDU 15", "brand": "RINDU", "harga": 1200, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1l6Qq5rG51JpcQyAuLd4w6v3b1cLp-kfV&sz=w1000"]}, {"kode": "RINDU 16", "brand": "RINDU", "harga": 1200, "ukuran": "11,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1sRg82RP4yJIw7hlvDldMN6-D3baKTSYi&sz=w1000"]}, {"kode": "RIZKI 22", "brand": "RIZKI", "harga": 1150, "ukuran": "11,5 X 22", "gambars": []}, {"kode": "RIZKI 26", "brand": "RIZKI", "harga": 1150, "ukuran": "11,5 X 22", "gambars": []}, {"kode": "RIZKI 27", "brand": "RIZKI", "harga": 1150, "ukuran": "11,5 X 22", "gambars": []}, {"kode": "RIZKI 28", "brand": "RIZKI", "harga": 1150, "ukuran": "11,5 X 22", "gambars": []}, {"kode": "RIZKI 29", "brand": "RIZKI", "harga": 1150, "ukuran": "11,5 X 22", "gambars": []}, {"kode": "RIZKI 30", "brand": "RIZKI", "harga": 1150, "ukuran": "11,5 X 22", "gambars": []}, {"kode": "RIZKI 31", "brand": "RIZKI", "harga": 1150, "ukuran": "11,5 X 22", "gambars": []}, {"kode": "RIZKI 32", "brand": "RIZKI", "harga": 1150, "ukuran": "11,5 X 22", "gambars": []}, {"kode": "RIZKI 33", "brand": "RIZKI", "harga": 1150, "ukuran": "11,5 X 22", "gambars": []}, {"kode": "RIZKI 34", "brand": "RIZKI", "harga": 1150, "ukuran": "11,5 X 22", "gambars": []}, {"kode": "RIZKI 35", "brand": "RIZKI", "harga": 1150, "ukuran": "11,5 X 22", "gambars": []}, {"kode": "RIZKI 42", "brand": "RIZKI", "harga": 1150, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1k_KeSm-3xURp6guMc1QQeq5tJ_DWER5X&sz=w1000"]}, {"kode": "RIZKI 43", "brand": "RIZKI", "harga": 1150, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1BkfOMuVe3K1x0lBjbtxfZ17auXShBMPg&sz=w1000"]}, {"kode": "RIZKI 44", "brand": "RIZKI", "harga": 1150, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1POsLJ_sWFd3JCMNxJugEdUzx0KKReOBE&sz=w1000"]}, {"kode": "RIZKI 45", "brand": "RIZKI", "harga": 1150, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1lhD9NEReItYgh6MRWzdapK7eu4KGVWd8&sz=w1000"]}, {"kode": "RIZKI 46", "brand": "RIZKI", "harga": 1150, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1T5b8Lt2Rk8A--qkse0ElRT8o4iXw6Ltc&sz=w1000"]}, {"kode": "RIZKI 47", "brand": "RIZKI", "harga": 1150, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1RywRythdSfVJ9DvpUETzHnPKhYWrUYjY&sz=w1000"]}, {"kode": "RIZKI 48", "brand": "RIZKI", "harga": 1150, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1la0R86YsAFHUnnf7lVVpPPS_vdLFPDOy&sz=w1000"]}, {"kode": "RIZKI 49", "brand": "RIZKI", "harga": 1150, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1zyV0pNOuE2IKS8jUWUnREXsBK3f9UzIi&sz=w1000"]}, {"kode": "RIZKI 50", "brand": "RIZKI", "harga": 1150, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1EirMou-wtbKZgMgU7uX6uk-2m-iWl_IA&sz=w1000"]}, {"kode": "RIZKI 51", "brand": "RIZKI", "harga": 1150, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1qsRw1k7dCU4pmKvdiv-Nt0lYNxC4Kd8h&sz=w1000"]}, {"kode": "RIZKI 52", "brand": "RIZKI", "harga": 1150, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1Kg2YdrTE3G3R8SYJxdXpbCGd1AS1a2fu&sz=w1000"]}, {"kode": "RIZKI 53", "brand": "RIZKI", "harga": 1150, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1jKzq1Lx0c1yK9G6jzJ53UEC03rbqlPHF&sz=w1000"]}, {"kode": "RIZKI 54", "brand": "RIZKI", "harga": 1150, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1AD8QUgi2kFRzf2zDGqoSiddyOk9Tyj0V&sz=w1000"]}, {"kode": "RIZKI 55", "brand": "RIZKI", "harga": 1150, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1BbmAcfsUKGolN4_ZGkOfFTqtF2gvjPON&sz=w1000"]}, {"kode": "RIZKI 56", "brand": "RIZKI", "harga": 1150, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1u2MAUtVy29kOQzIFdIFctFjVMPZe775N&sz=w1000"]}, {"kode": "RIZKI 57", "brand": "RIZKI", "harga": 1200, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1yni7GSmijxMDEErMm4TW56OAlgY2E1y7&sz=w1000"]}, {"kode": "RIZKI 58", "brand": "RIZKI", "harga": 1200, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1PAHS7lT8Brax2402ggGMzIBtpL3rkZeg&sz=w1000"]}, {"kode": "RIZKI 59", "brand": "RIZKI", "harga": 1200, "ukuran": "13 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1leqf6txhbKkCRRexl43snAEgdnpGgcbd&sz=w1000"]}, {"kode": "RIZKI 60", "brand": "RIZKI", "harga": 1200, "ukuran": "13 X 22", "gambars": ["https://drive.google.com/thumbnail?id=19COC35ZWi-OSOxchfwRxp6EcGMnVmIer&sz=w1000"]}, {"kode": "RIZKI 61", "brand": "RIZKI", "harga": 1300, "ukuran": "14 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1SRd0ib0r2gHxQC2Kz3IaRjQ-nTPBJcgh&sz=w1000"]}, {"kode": "RIZKI 62", "brand": "RIZKI", "harga": 1300, "ukuran": "14 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1eGXJR5BlrC6vaTCvdsReWwKt-k-6pKNH&sz=w1000"]}, {"kode": "SALMA 207", "brand": "SALMA", "harga": 1300, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1lOosV46WK1it6El0BM6P74T070jUMw_0&sz=w1000"]}, {"kode": "SALMA 208", "brand": "SALMA", "harga": 1300, "ukuran": "13,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1H6JEgJwDN7QIAAL9WM6unAA_VU8jY-iH&sz=w1000"]}, {"kode": "SALMA 209", "brand": "SALMA", "harga": 1300, "ukuran": "14,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1tVhucH8rrgDf4tPxQDbYSx1Whrpea12X&sz=w1000"]}, {"kode": "SALMA 210", "brand": "SALMA", "harga": 1300, "ukuran": "14,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1wQZFuy13wy01P3zYr4GC3ErKE4HnWOlp&sz=w1000"]}, {"kode": "SALMA 211", "brand": "SALMA", "harga": 1200, "ukuran": "13,5 x 22", "gambars": ["https://drive.google.com/thumbnail?id=1VeLED42mmwu7kB-bS4mb5PUI0vHapmj3&sz=w1000"]}, {"kode": "SALMA 212", "brand": "SALMA", "harga": 1200, "ukuran": "13,5 x 22", "gambars": ["https://drive.google.com/thumbnail?id=1bZxyKkE_9x5dDs4OfdEPhKx-lQZNrz6s&sz=w1000"]}, {"kode": "SALMA 213", "brand": "SALMA", "harga": 1150, "ukuran": "11,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=149VufBcs7OHNOBgDGCyGgVtxh1rDFBUA&sz=w1000"]}, {"kode": "SALMA 214", "brand": "SALMA", "harga": 1150, "ukuran": "11,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1JFKsEX0kPHGVTXuCGcNFwQX3pumUlTwZ&sz=w1000"]}, {"kode": "SALMA 215", "brand": "SALMA", "harga": 1150, "ukuran": "11,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1Fm_VwDl4YUFG7fWbI-nCNwx_DXAnYqQB&sz=w1000"]}, {"kode": "SALMA 216", "brand": "SALMA", "harga": 1150, "ukuran": "11,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1eLIogE641Co6yM_wodX5bMU3IZdKCNK6&sz=w1000"]}, {"kode": "SALMA 217", "brand": "SALMA", "harga": 1150, "ukuran": "11,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1llYq1IG194APFZluKwRBKB-QkeK_JhZB&sz=w1000"]}, {"kode": "SALMA MURCE 01", "brand": "SALMA MURCE", "harga": 1200, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=19jjvQnvzu1nG3GXXT5iCTcxnRZHu32vP&sz=w1000"]}, {"kode": "SALMA MURCE 02", "brand": "SALMA MURCE", "harga": 1200, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1kI6pKWBxque7w9HI9IP4OCZwqCNYM_k2&sz=w1000"]}, {"kode": "SALMA MURCE 03", "brand": "SALMA MURCE", "harga": 1200, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1HiKEIa5Bs6QH0rUOnrdLQtZAFevwePZB&sz=w1000"]}, {"kode": "SALMA MURCE 04", "brand": "SALMA MURCE", "harga": 1200, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1I95kSLLjX1vN_ftpZ8OE9YmgL3GqckH1&sz=w1000"]}, {"kode": "SALMA MURCE 05", "brand": "SALMA MURCE", "harga": 1200, "ukuran": "12 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1JlylQ2MdGCx-4q9pRzgYUG_Kr0pnQn2Q&sz=w1000"]}, {"kode": "SAYANG 01", "brand": "SAYANG", "harga": 1200, "ukuran": "13,5 x 22", "gambars": ["https://drive.google.com/thumbnail?id=15rUaCWRJmtoMBxqp4OzIJNe5cKmFRswt&sz=w1000"]}, {"kode": "SAYANG 02", "brand": "SAYANG", "harga": 1200, "ukuran": "13,5 x 22", "gambars": ["https://drive.google.com/thumbnail?id=1YRGyBisbTo1j05vtMaSxmlv9UL8AV0jw&sz=w1000"]}, {"kode": "SAYANG 03", "brand": "SAYANG", "harga": 1200, "ukuran": "13,5 x 22", "gambars": ["https://drive.google.com/thumbnail?id=19mT3-D9b8UovLDoPV5LZQBtd2TqEKw0Q&sz=w1000"]}, {"kode": "SAYANG 04", "brand": "SAYANG", "harga": 1200, "ukuran": "13,5 x 22", "gambars": ["https://drive.google.com/thumbnail?id=1Sm1RWmZKBala62y3wXjXXH9Jgv6ru04x&sz=w1000"]}, {"kode": "SAYANG ENV 01", "brand": "SAYANG ENV", "harga": 1250, "ukuran": "13,5 x 22", "gambars": ["https://drive.google.com/thumbnail?id=1B37Nq3Ab_VxprOWD62ulXiJNF4p3-0T8&sz=w1000"]}, {"kode": "SAYANG ENV 02", "brand": "SAYANG ENV", "harga": 1250, "ukuran": "13,5 x 22", "gambars": ["https://drive.google.com/thumbnail?id=1a3mbZz6QHjRe2qfljbfgcKgpCvDIpKQQ&sz=w1000"]}, {"kode": "SAYANG ENV 03", "brand": "SAYANG ENV", "harga": 1250, "ukuran": "13,5 x 22", "gambars": ["https://drive.google.com/thumbnail?id=1EGY4HRQuZreOdfJo99QbZVHhATk4A6jj&sz=w1000"]}, {"kode": "SAYANG ENV 04", "brand": "SAYANG ENV", "harga": 1250, "ukuran": "13,5 x 22", "gambars": ["https://drive.google.com/thumbnail?id=1J06u0TrQ6JOx0eXo3VQR5HKB4Oce-7kP&sz=w1000"]}, {"kode": "SCA 005", "brand": "SCA", "harga": 1550, "ukuran": "15,5 X 22", "gambars": []}, {"kode": "SCA 006", "brand": "SCA", "harga": 1550, "ukuran": "15,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1imWjnxOaZu1REs2j8cLTi_X49wlFXPO0&sz=w1000"]}, {"kode": "SCB 003", "brand": "SCB", "harga": 1550, "ukuran": "14,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1Bi4oL6ACLEfzXp8toWlWcvTFUjB1qPHL&sz=w1000"]}, {"kode": "SCC 015", "brand": "SCC", "harga": 1650, "ukuran": "15,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1wyZ9ulz7nVeuIh8AMk5dCGeX_TBwGeIA&sz=w1000"]}, {"kode": "SCC 016", "brand": "SCC", "harga": 1650, "ukuran": "15,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1Fi6s6fGk464iDSzLt2VavNQxlKa_CFVc&sz=w1000"]}, {"kode": "SCC 017", "brand": "SCC", "harga": 1650, "ukuran": "15,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1hEivxjrOq6f3HKDChcKr3wEsCSba2ESb&sz=w1000"]}, {"kode": "SCC 018", "brand": "SCC", "harga": 1650, "ukuran": "15,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1ldB7PUFN8zmgdFUbGxsd0w-MwlTcMo5k&sz=w1000"]}, {"kode": "SCC 019", "brand": "SCC", "harga": 1650, "ukuran": "15,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1aXST4MMKpAHG8_G8ewse_4u_yZGsLpeq&sz=w1000"]}, {"kode": "SCC 020", "brand": "SCC", "harga": 1650, "ukuran": "15,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1iNS-UvbaLcE-W5EO5RIGupogT10_TIby&sz=w1000"]}, {"kode": "SCCF 003", "brand": "SCCF", "harga": 1950, "ukuran": "15,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1hcaJZT7y2LFU5gr5nHmLUiCG_15rOgGF&sz=w1000"]}, {"kode": "SCD 003", "brand": "SCD", "harga": 1650, "ukuran": "15,5 X 22", "gambars": ["https://drive.google.com/thumbnail?id=1ofVcsbbuTXyOaiMxsikvtMO_5tuvvvlN&sz=w1000"]}, {"kode": "SCE 003", "brand": "SCE", "harga": 1700, "ukuran": "15,5 X 22", "gambars": []}, {"kode": "SCE 004", "brand": "SCE", "harga": 1700, "ukuran": "15,5 X 22", "gambars": []}, {"kode": "SCF 003", "brand": "SCF", "harga": 1700, "ukuran": "12,5 X 22", "gambars": []}, {"kode": "SCPB 002", "brand": "SCPB", "harga": 2450, "ukuran": "15,5 X 22", "gambars": []}, {"kode": "SCPB 003", "brand": "SCPB", "harga": 2450, "ukuran": "15,5 X 22", "gambars": []}, {"kode": "SCPL 007", "brand": "SCPL", "harga": 2250, "ukuran": "15,5 X 22", "gambars": []}], "brands": ["AVIS", "CANTIK", "FALAH", "GS", "HC", "HEPI", "JAGO", "KANGEN", "KANGEN ENV", "KANGEN LITE", "KASIH", "KASIH AMP", "KASIH ENV", "KASIH LITE", "KASIH MF", "MALIKA", "MALIQ", "NADA", "RINDU", "RIZKI", "SALMA", "SALMA MURCE", "SAYANG", "SAYANG ENV", "SCA", "SCB", "SCC", "SCCF", "SCD", "SCE", "SCF", "SCPB", "SCPL"]};
-const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSr1_Vdm1ZavUbFubZzEedfcO9yDS_0IVqLURiw-YZq0JTR5dxd9Z4zp6JdKG7NVW43hz0VrayiwXrw/pub?gid=533428198&single=true&output=csv";
+const RAW = `
+SAYANG 01|1200|15rUaCWRJmtoMBxqp4OzIJNe5cKmFRswt
+SAYANG 02|1200|1YRGyBisbTo1j05vtMaSxmlv9UL8AV0jw
+SAYANG 03|1200|19mT3-D9b8UovLDoPV5LZQBtd2TqEKw0Q
+SAYANG 04|1200|1Sm1RWmZKBala62y3wXjXXH9Jgv6ru04x
+SAYANG ENV 01|1250|1B37Nq3Ab_VxprOWD62ulXiJNF4p3-0T8
+SAYANG ENV 02|1250|1a3mbZz6QHjRe2qfljbfgcKgpCvDIpKQQ
+SAYANG ENV 03|1250|1EGY4HRQuZreOdfJo99QbZVHhATk4A6jj
+SAYANG ENV 04|1250|1J06u0TrQ6JOx0eXo3VQR5HKB4Oce-7kP
+SALMA 213|1150|149VufBcs7OHNOBgDGCyGgVtxh1rDFBUA
+SALMA 214|1150|1JFKsEX0kPHGVTXuCGcNFwQX3pumUlTwZ
+SALMA 215|1150|1Fm_VwDl4YUFG7fWbI-nCNwx_DXAnYqQB
+SALMA 216|1150|1eLIogE641Co6yM_wodX5bMU3IZdKCNK6
+SALMA 217|1150|1llYq1IG194APFZluKwRBKB-QkeK_JhZB
+SALMA 207|1300|1lOosV46WK1it6El0BM6P74T070jUMw_0
+SALMA 208|1300|1H6JEgJwDN7QIAAL9WM6unAA_VU8jY-iH
+SALMA 209|1300|1tVhucH8rrgDf4tPxQDbYSx1Whrpea12X
+SALMA 210|1300|1wQZFuy13wy01P3zYr4GC3ErKE4HnWOlp
+SALMA 211|1200|1VeLED42mmwu7kB-bS4mb5PUI0vHapmj3
+SALMA 212|1200|1bZxyKkE_9x5dDs4OfdEPhKx-lQZNrz6s
+SALMA MURCE 01|1200|19jjvQnvzu1nG3GXXT5iCTcxnRZHu32vP
+SALMA MURCE 02|1200|1kI6pKWBxque7w9HI9IP4OCZwqCNYM_k2
+SALMA MURCE 03|1200|1HiKEIa5Bs6QH0rUOnrdLQtZAFevwePZB
+SALMA MURCE 04|1200|1I95kSLLjX1vN_ftpZ8OE9YmgL3GqckH1
+SALMA MURCE 05|1200|1JlylQ2MdGCx-4q9pRzgYUG_Kr0pnQn2Q
+RIZKI 61|1300|1SRd0ib0r2gHxQC2Kz3IaRjQ-nTPBJcgh
+RIZKI 62|1300|1eGXJR5BlrC6vaTCvdsReWwKt-k-6pKNH
+RIZKI 51|1150|1qsRw1k7dCU4pmKvdiv-Nt0lYNxC4Kd8h
+RIZKI 52|1150|1Kg2YdrTE3G3R8SYJxdXpbCGd1AS1a2fu
+RIZKI 53|1150|1jKzq1Lx0c1yK9G6jzJ53UEC03rbqlPHF
+RIZKI 54|1150|1AD8QUgi2kFRzf2zDGqoSiddyOk9Tyj0V
+RIZKI 55|1150|1BbmAcfsUKGolN4_ZGkOfFTqtF2gvjPON
+RIZKI 56|1150|1u2MAUtVy29kOQzIFdIFctFjVMPZe775N
+RIZKI 57|1200|1yni7GSmijxMDEErMm4TW56OAlgY2E1y7
+RIZKI 58|1200|1PAHS7lT8Brax2402ggGMzIBtpL3rkZeg
+RIZKI 59|1200|1leqf6txhbKkCRRexl43snAEgdnpGgcbd
+RIZKI 60|1200|19COC35ZWi-OSOxchfwRxp6EcGMnVmIer
+RIZKI 42|1150|1k_KeSm-3xURp6guMc1QQeq5tJ_DWER5X
+RIZKI 43|1150|1BkfOMuVe3K1x0lBjbtxfZ17auXShBMPg
+RIZKI 44|1150|1POsLJ_sWFd3JCMNxJugEdUzx0KKReOBE
+RIZKI 45|1150|1lhD9NEReItYgh6MRWzdapK7eu4KGVWd8
+RIZKI 46|1150|1T5b8Lt2Rk8A--qkse0ElRT8o4iXw6Ltc
+RIZKI 47|1150|1RywRythdSfVJ9DvpUETzHnPKhYWrUYjY
+RIZKI 48|1150|1la0R86YsAFHUnnf7lVVpPPS_vdLFPDOy
+RIZKI 49|1150|1zyV0pNOuE2IKS8jUWUnREXsBK3f9UzIi
+RIZKI 50|1150|1EirMou-wtbKZgMgU7uX6uk-2m-iWl_IA
+RINDU 09|1400|1AqGgiXbTmRwt2ltBbnyNm5l1D-XdDbj_
+RINDU 10|1400|1AW4ENNeTfRMOZ1nEUgIs4g5vpZVmRI_I
+RINDU 11|1400|10pE3Paez8onGpoyUNNAjUNfeAMyYCJUQ
+RINDU 12|1200|1AxKCJCfK-nl9rdNaa2v_LsP0LJoTt2rH
+RINDU 13|1200|1fnWjb7_u_exug6gGnup_RvhUq-1Sm-Cv
+RINDU 14|1200|1gJ3b_BWATGVClO6O8GWDGVERVW2u1Ak2
+RINDU 15|1200|1l6Qq5rG51JpcQyAuLd4w6v3b1cLp-kfV
+RINDU 16|1200|1sRg82RP4yJIw7hlvDldMN6-D3baKTSYi
+NADA 01|1250|1naTWj7VjIZ9x6Pn2vUd64DRXKxZpp9sG
+NADA 02|1250|1INHunQlK2FymCVdX5DjMiPhPSpkAdGEA
+NADA 03|1200|1tZAUe5yUWGwm4gY4Z3khb19Z1hEUr-yF
+NADA 04|1200|1pbR4FnnXHzRKkHFdYTi9huhuSrHfbsGy
+NADA 05|1200|1XRjYtwVkaJS7b8DaQCYWVDfKNQisrkuy
+NADA 06|1200|18mYsUfHwK-ICtCTnqXhzHtOwJPGWi6Ce
+MALIQ 113|1150|13gIMC5AFFbXSQjdjcmbYsB5ipGX7vwzC
+MALIQ 114|1150|1Co-82o5BKs--ywtI5o0gUKGhUrtNAYiM
+MALIQ 115|1150|1B3tsm89vDZoKjvDO0gRfYZ_tgEXQXMZg
+MALIQ 116|1200|1hzzkqxTqPehmPYA6XlEctFJ7Ky-M53qy
+MALIQ 117|1200|1dUmegnTmPddUarPkrNr8UOnPmHPn3pND
+MALIQ 101|1150|1YgNzboBLJqBvxiK1noSJQzRXdvpK1Oke
+MALIQ 102|1150|1zBG8DcuEHSXvWDQ0ulCD9RdIXytX_OGf
+MALIQ 103|1150|1meR6i6N4B3tOPuxuuU8eu2dzo8YoHP0G
+MALIQ 104|1150|1aZdqfM-hfUG2z5akkAUxbUCYeHxRGUNs
+MALIQ 105|1150|1Nj9C00pjRoCH5xb4UAqqxADQCO9MP3dD
+MALIQ 106|1300|1jF84d91k18C8pTVkSPbNipw_1xYk-xM6
+MALIQ 107|1300|1ctNcBFzuRqIk4LveYp5sL-ZpT5PQQZit
+MALIQ 108|1200|1ayV2PxC7QhdprTeyKt_jpNQHk0G02srE
+MALIQ 109|1200|1ucQvxnPJVFHqQDqms5FG3dj0-vOuCE1i
+MALIQ 110|1300|1ahz9fjTP0RaRbTkVmOjAr5dmiTNs4rf3
+MALIQ 111|1300|1tQwsIV3DwFxSmbMZsF5lGmJxLO9zSpAj
+MALIQ 112|1300|1WKX-0i7JGiebLdZw1nbaNZx9aftuWL2f
+MALIQ 89|1250|1JsPAV5-UBvF-ZDyChQivbNRLiZUR_siu
+MALIQ 90|1300|1o97KZSr3FN9gIG4HC5NB7hOSzUJjTZwu
+MALIQ 91|1300|1fw0eYJ2NZdDxvyYNDupGesbg5h9JI-jy
+MALIQ 92|1300|17wnlPHvkLU39UsweihxHT7y4S4O6eAtr
+MALIQ 93|1300|1gJ1aSEqnkMKgU2xCdTpr33q4EF_Cninf
+MALIQ 94|1300|1y7CLofVM5D5dN8ZB6pXa399EQceUc-RA
+MALIQ 95|1200|1pKpMzToM_DOZ1Fpq7y11paR8FXvdEC-R
+MALIQ 96|1200|1Wsc_a0kRUUC_zl6CGxxOYEXsQ0VVlDzA
+MALIQ 97|1200|1qU0T_ZI1dGEz1rFlDH7HJvQ-hBDaQ1r1
+MALIQ 98|1200|1jmDijN64VZMcSW533P3VaLy3yyumpYfF
+MALIQ 99|1300|1Hlc3fh-LUGBFNuj3LzrHziOiNZ_d9G2Z
+MALIQ 100|1300|1hQrmQEHDxRKB-M6NPwIZDgF681aU_RSr
+KASIH ENV 01|1250|13DytRvBYQvrlITeeeQfhdzYfkIq2SaXC
+KASIH ENV 02|1250|1h04nBBmcRxtbt64SQqPukRSC6_dLOMx8
+KASIH ENV 03|1250|1VDye5w5sNeRb1sAcdgnmusmCyOV6mp9z
+KASIH ENV 04|1250|1YpQirI0inYHQ6_lMiaER7x0N5CyVlsq3
+KASIH 01|1200|177BYKF_hzna8cGpC45C94NqTzjb2OQS8
+KASIH 02|1200|1K80SDaWrR3CbwRBdKReoA9cKI6dgxz2V
+KASIH 03|1200|1KIkKyXJStZwKAn0TvSHCmvKPQOj5gwuF
+KASIH 04|1200|1S-bi9joSWLeahxpYadEemN54XsYCaJHE
+KASIH 05|1200|1BDIGusBNsghbiAaOjfGAdP1zg4CHt_h-
+KASIH 06|1200|1hNgdY1cLVGfU6p6VwUG_OP-58e50icz1
+KASIH 07|1200|1GR8p-j1vWubszGy5oSPcAvBeQyPYA01k
+KASIH 08|1200|1bLtfqpLMI1awSojH7VGlx_yua5tOtJSP
+KASIH 09|1200|1842whz2zLCWZvHqUC-328Y1N76GkyxU2
+KASIH 10|1200|1fmNSMlHqeX1MM1WiNMUck3MVoZrAHu1y
+KASIH 11|1200|136GOS9ege52CN7OSTAO5HVeEDwcHhExz
+KASIH 12|1200|1JfYwObGpat5AXLZKnnZ4MnWgHlhr8iG3
+KASIH MF 01|1300|1TB7yk8B4DsBD1JsxegM51pGPyfXa9599
+KASIH AMP 01|1800|1BLGXLDCwE-CmA8Qu7Lpij3d2qFygZRgR
+KASIH LITE 01|1150|1kLF4DNYDanEgigQvfpgmTJSdiI3LWGEG
+KASIH LITE 02|1150|1LvCQJJKjgfH7jfKq29OvzSzn7ZnKnizj
+KASIH LITE 03|1150|1Nx-IQQVanIz2vnnzs_Jr93IvIV06KyEc
+KASIH LITE 04|1150|1PgvUj72d2kTmVBjSVcyoGq9kHys0jENP
+KASIH LITE 05|1150|1lwvY4zrEY-Rr-oOaycBmadrZhkPQSAXa
+KASIH LITE 06|1150|18fXAdpbOFtmes5Fn5L1z0FDmv8OXoj2a
+KANGEN 01|1200|1zeymaMJ5KdsjhxbnVLLCR_OUpD2vw53L
+KANGEN 02|1200|1YPdTd3nIfBmOV4Y4LpBakZgp4VAHHezJ
+KANGEN 03|1200|1VBNiS5S4qT1bG3wbsnGA86vPq83bmhj9
+KANGEN 04|1250|1G5a1_FCBnFR4Bp1axE2ylUG4RZuAuPQ2
+KANGEN ENV 01|1250|1C-VVm6ZSUb4LcOLMu0Hmc_Hxl8DC3A9L
+KANGEN ENV 02|1250|1KtRAA1gu9-jBOiTcWsV-J67-sz5kQftz
+KANGEN ENV 03|1250|1pCCFbPIwL-LWfrs0TIS0Y2t1Ocq-s6Sp
+KANGEN ENV 04|1250|16VBKkOh9YKdL51HB1w1Ndeg2bJWRBJJS
+KANGEN ENV 05|1250|15TdkNcQI_rFNpG_f2xm0JViNAwzeBkVq
+KANGEN ENV 06|1250|1-3bStWrcKa4i59n7Nd5pdt98WCIayIYT
+KANGEN LITE 01|1150|17gB5qVrJdrHumZBEsrGfce-ZdmwhEUej
+KANGEN LITE 02|1150|1Qvf2Uw5ImWh4EuofKkXnJs93NTd2oKfr
+JAGO 69|1300|1LCt5_IcIsPXerPhHAqUR3Tk8qZE9GYU2
+JAGO 70|1300|1RGXz3mGCkDVmGssA7IQtTROxbPRtVGqo
+JAGO 71|1250|1Jd-K-WMf6jcIEn8zzxUuPHYB8EdiUnjM
+JAGO 72|1200|1dywbK9pJazejVef661g6hNFqAVLU8jgY
+JAGO 73|1250|1m_5BTmoZ1isDDrLBWd_tePfK5aa8DHGB
+JAGO 74|1250|1_SvVHU9YnY3i7JcQUWTAvcBtjsVMqKO_
+JAGO 75|1250|1ZDr3wmszZe3w1GlKT-3R0zZhgrkLz9hx
+JAGO 76|1250|1q4eeljPVNMXgtJDLc_TnKLZCk6rxD-vR
+JAGO 77|1200|1nyX-MBeP3AmzctMwhIvAzZKbdzUX2M9y
+JAGO 78|1150|1qPV9shoXH6Cgp_HhUS-NcW1a9pqAPUQC
+JAGO 79|1200|1Xj2Folmf0q9Q_g1ykPBir7NHXJ_HYVB5
+JAGO 80|1150|1ntmEo62XMZSkMRLIKiMt5DUmYd7CMNba
+JAGO 81|1250|1f3bqh_h9SK7Ym3rMrw7mGzK-NGeDIuEJ
+JAGO 82|1150|1EeqSIBjfEG3Xwt4FFA40s0zFSGq08aJ7
+JAGO 83|1150|1gOVB_SFet0DrZSWS-QHYqtWRPzGtf31Z
+JAGO 84|1250|1nYWyQemIPqKF6xsZMQc3ZER8S-Ns18nd
+JAGO 85|1200|1B9FYYwPA34VEFiAsDafcitpLhSBqPUy4
+HEPI 011|1200|104zc44WsHxBXrcRHnL8NZCKL6wBy2A3X
+HEPI 012|1200|1Sx1vecuymiKfD7VYjMv5ZEOCgJsq1k2w
+HEPI 013|1200|1QLt1BudjkiJW53pIA138Y1Puias65YC5
+HEPI 014|1250|1QBjaFoIY_W04_OghV_WC6jgTDKkCdd5V
+HEPI 015|1250|1cszuM2w9DZKcbjvhWuKNSLx2qmR6Ne48
+HEPI 016|1300|11ol83Q4VA8C6GQh4p8sz_y_C0G6GBnIG
+HEPI 018|1150|1S-xW-2W1bTbcH0_sU50UcaUKVqv9jm0s
+HEPI 019|1150|1wGVEDK9ohooYMcyQaMmUBdoB2XhHcmGP
+HEPI 020|1250|1Y5gQg6AX8EjsY7qAYWaOf218R_ddK1Rl
+HEPI 021|1300|1aOmcyCz-MWI9QYPRIN2qYsUtgHu_3XPf
+HEPI 022|1300|1qo9kxbR6PNOigeW5hW1jsFP6x8b2k2TV
+HEPI 023|1250|1d6bHwUUQsAxkV8MBiGLNbRUEGLWxTxcB
+HEPI 024|1250|1Kfr5JMsugcYVeJIqRfHvaAPZYKtG5c6F
+HEPI 025|1250|1wmKOv8JpXHTRJEKJz08-9gTMjEObXppH
+HEPI 026|1200|1X3DXhiHAwBeDWZoeQ77Ut2ge1x9KVBQs
+HEPI 027|1200|1uIOJqWYrkpTXszQ6QTeED48BsmU3i3Lt
+HEPI 028|1200|1WKVwJ3wfENOpPsMwLJyfy71XEy4OfA8_
+HEPI 031|1200|1l2XlV0KqvZVa7fbFHuO8ujtAolNKzz5b
+HEPI 032|1200|1tsbzR6pnInrwMj_FSfuYG4nxwWpOm9Hg
+HEPI 033|1200|1w-P8BhihW_ODZcrJQVWM6-6pdVk2-dMg
+HEPI 034|1300|1s_7fV9tQ7BkhTZSBu0X6XeO_xKUOJBWe
+HEPI 035|1300|1y54sf0v7QYu-rWZbJj_dDO7kx4Bsxd9J
+HC 179|1250|1JnIkvsucr4aat5_4HRYdJeslTgsM1mJ5
+HC 180|1250|1NntNAGe3svhkOBBgH97-P6MEq_64Th5C
+HC 181|1300|1_Ocn4y2xVdclt-MFCfguvDL0Is0zE4Ch
+HC 182|1300|1j6L4Q7aSv9BQklXnw1pzkHfGfDpJVD16
+HC 183|1300|1i7Qa1JaUg-g_6Iu-_eASe2HB1gTrz-9j
+HC 184|1300|18ROerV7yO2lmhRqrz60r3-olAok_y4-V
+HC 185|1150|1wU4cBqmhF8wd_VrZbnTOEM4qdmrYuNAI
+HC 186|1150|1_VKmmQC9GSuevcldt-_szk30TNOAo6Hk
+HC 188|1150|1Hfm_mmhJ0LOtTK9D77k4oc4xI4HXXUyV
+HC 190|1150|1zjVq3_M8MjFkfNu0wcYbeumZ3znY0P0q
+HC 191|1150|1Vbqqzik46z4kys8iLmPnKSfddpPpwH9y
+HC 201|1200|1iNagibJ8DQQCr9kYNFgjSzefJJAp9bNC
+HC 202|1200|1dhXcfGGBmNSBRWjnJIu00EIKy8tBa_1m
+HC 203|1300|17jdxW2QRqeqWU_WkL1jO_LaZZwz7pq0r
+HC 204|1300|1Rrnp7Bdc4bASNpYBhPaHWVkZIT_-ySPK
+HC 205|1250|1sK_8vnnOV3lFBGiPqEd_6fb5DevzTosJ
+HC 206|1200|14S4NmRfvvzkk588OckmTl_rHx1U-zphF
+HC 207|1150|1mPTuhxxN1YeYA76sEAqgNAUCG7sohTk7
+HC 208|1300|1EmrWqVSr19Pt4RAN1GB_BgOtezHSK-FB
+HC 209|1300|1lO5IFkBAOmt0k8cCjVfxvjavrUKf5uts
+HC 210|1300|1dSY6K6PklhAvS8NAJJtrS8wADB9YpW1t
+HC 211|1300|1ff7yBxddxSXlsmrpFJo-wPd9nluM1wpE
+HC 192|1150|1B3_i4pzzb9bfZ-egA8BqOhCWWVhq9QOW
+HC 193|1150|18nj_rpL-7YYHuXxrHjEAnqUZ5MXdANbq
+HC 194|1150|19ntkmqyCVd65OHolhCiIBT8eSpcZKMMM
+HC 195|1150|1_tczMnOOyxqjlWl_Xc4O4nsEoszKWmUD
+HC 196|1200|15KNrcN3JPnPx-kCeOFDI9l5sqA7ar0nV
+HC 197|1200|1Go5tAqTMdNVO7tsm7EFeWxtB7gkw5l5a
+HC 198|1200|1vzjNuhpCiuKDqHNhkF7Hj37DbErr30Yn
+HC 199|950|1auQRn5zgvEH2WddjB_IS03aBxdjRFqLG
+HC 200|950|1npZLSqh-tYeYsjJSAENV0XB0d8qAByAp
+GRIYA GS 011|1250|1Y18VlAEMK178HdpFYOMMTwiQ2Ynlfu9v
+GRIYA GS 012|1200|12QF87JCg0rNo3eB9l_274Wv5Yj44rwX7
+GRIYA GS 013|1250|1hP7sy0QiTzWmxWjEkqlKcN4eJQ111fO0
+GRIYA GS 014|1400|1HzcNOzVb1ZLWtNRune3HUi1XcShrggnW
+GRIYA GS 015|1400|1reMz8cxe8Lw0f2hqXSyPpSWcCoH3thlY
+GRIYA GS 016|1450|1owFIW0mksTbyRObJNdjTV6ZCuV8gmhyn
+GRIYA GS 017|1450|1XekljP9yNoTIPYv877EcOOZFILg3AIw6
+GRIYA GS 018|1450|1VacfvqV5Vfm1BeFmmT5EBR5qC1_99eNP
+GRIYA GS 019|1450|1maJuI9XXsKHiUT7T1BAY_VWSzih4Q1t6
+GRIYA GS 020|1450|1mgakANZ4ujSZBLQ99ZwwS9ehAWea7_jJ
+GRIYA GS 021|1500|1PRu-cqwbV2ENpVurGU10PQSLVgvJrLYs
+GRIYA GS 033|1250|1IM-9Ar5Yc8D-A4_dwX8e9rnr4RsrbcYJ
+GRIYA GS 034|1250|1_GWpmkCutDAJdOeAIz4zjpkjftw8RKhJ
+GRIYA GS 035|1250|1mX_d9xssoPvgjikSjcZUUswncbqM0hru
+GRIYA GS 036|1450|1X3JcIDwCkJPP3yU0hlGRbq4p1BCDctrZ
+GRIYA GS 037|1450|1HMKwG3LpNS4FG5NEDLx5OTgbFoS5JLLi
+GRIYA GS 038|1500|1Kicbccb-JGdE8yYff1k--3jA-XuUBvpm
+GRIYA GS 022|1150|1r3B3ZjRGfhmPz7ki-TARLiREJWP-jmpB
+GRIYA GS 023|1150|1ceJe0FGfafvTgEX9Z0_-jwJZntaZideM
+GRIYA GS 024|1250|1Ua9kgy5Bwpq2EC69F8QoEH9P3y3r3nTS
+GRIYA GS 025|1250|1RNCik_gVxjNLTEwFD-rvceKChsHkPadC
+GRIYA GS 026|1400|1o3xAlSWjWJkDNaV7YCmp-ru7pEhmkAAO
+GRIYA GS 027|1450|1ewC0YLUAEVIu2HjQyEv1RVfIytUp0HXX
+GRIYA GS 028|1450|1pVw31pp5WvnNf9r-gCVSG-30qw_C7gRq
+GRIYA GS 029|1450|1mbh9HavGBCSG7jfUWftibWNt1ntgh0A-
+GRIYA GS 030|1450|10TKhZHDMANCjIWGdjcgTwe5fEJTGDAqX
+GRIYA GS 031|1500|1aPOM-_tWboXpC8g0sUArZ2FxmdVQmp4t
+GRIYA GS 032|2200|1WRlNxAJut8XoawKQrQT_HQE35Gp4rNdo
+GRIYA GS 000|1250|1XxsttKJPhS6dVmUwFbp1DjYWsMksww6z
+GRIYA GS 001|1400|1qS4-MJAJvfn4V30YmbASrQOING-bBIA7
+GRIYA GS 002|1400|19rZSzFzqBs2-ozj0gmaRnl8KzBFX1juJ
+GRIYA GS 003|1500|1LKofSGRFglRnQgVjQwsq08jENDLsm5FX
+GRIYA GS 004|1500|1iFS9HYmJrPah8u3uzLeaBVmmaetB2PGt
+GRIYA GS 005|1450|1tL8w3h7FVJjnR5YFyOVI97CUcDmQH43P
+GRIYA GS 006|1450|1rGD5zd-vJ_odO365-Iw9kBtNvsZJtook
+GRIYA GS 007|1500|1BsSsMm_uuulpobggAKBvoE-Q1MTINtTb
+GRIYA GS 008|1450|1mBU3ckKZVhHa_h2Nye5rwlFp9pmX5mU6
+GRIYA GS 009|2200|1QZDoL0nzUNm0fthmMkXkQ4_RMpJUCF4q
+GRIYA GS 010|2200|1nOMGc5BHdrmk97eZJRNr6Y_YXTWFhxEe
+GRIYA SCA 006|1550|1imWjnxOaZu1REs2j8cLTi_X49wlFXPO0
+GRIYA SCB 003|1550|1Bi4oL6ACLEfzXp8toWlWcvTFUjB1qPHL
+GRIYA SCC 015|1650|1wyZ9ulz7nVeuIh8AMk5dCGeX_TBwGeIA
+GRIYA SCC 016|1650|1Fi6s6fGk464iDSzLt2VavNQxlKa_CFVc
+GRIYA SCC 017|1650|1hEivxjrOq6f3HKDChcKr3wEsCSba2ESb
+GRIYA SCC 018|1650|1ldB7PUFN8zmgdFUbGxsd0w-MwlTcMo5k
+GRIYA SCC 019|1650|1aXST4MMKpAHG8_G8ewse_4u_yZGsLpeq
+GRIYA SCC 020|1650|1iNS-UvbaLcE-W5EO5RIGupogT10_TIby
+GRIYA SCCF 003|1950|1hcaJZT7y2LFU5gr5nHmLUiCG_15rOgGF
+GRIYA SCD 003|1650|1ofVcsbbuTXyOaiMxsikvtMO_5tuvvvlN
+FALAH 129|1350|1bE_mE8ZEkbwHz6ZWM-cR7mhqqg9ElwyV
+FALAH 130|1350|1EswU0WSfAhciymoRaFfCI4uZm785kknE
+FALAH 131|1350|1uMmXhgoN2286Wjm8hsGUR07qy1DPP3Ij
+FALAH 132|1350|12oYdwTOSwXRyLIO5Wa8UR4eoAFMoFyjK
+FALAH 134|1350|1ILv0udtEbwPkIwNrjQpMluYRYIJqL2DW
+FALAH 135|1200|1CsCRq0fEMwSBczNIPfh4r1HDZO7eiYwF
+FALAH 136|1200|1rOGWG3YPSvhws-KmxpFv1ugkM1hUlXvA
+FALAH 137|1200|1-RrABD2PpKCLHxrNCETbeNq0PbYASWPw
+FALAH 138|1150|1ZQob626MahdGpZWpiiKFVJ_42aJUCm0v
+FALAH 139|1150|1eN9cVeVQ8T1_NG-QBWgqpSEzTc-mkoko
+FALAH 140|1150|1dVWqQAV2Hzvt-0qiEAXfCrS1JnbwU4XN
+FALAH 143|1200|1gyGCwVDfYiaz6ekrxR9b17noafymBkAy
+FALAH 122|1250|18UiOAv7SkC0tJoBH_uEqtOeDCqZWZker
+FALAH 124|1250|1QH6hBknuJitUyLUKAsblGnOEYubuA5cc
+FALAH 127|1250|1m1S5NiiBTqx6wOa1iFNOaW1H_KaKo_h1
+FALAH 144|1300|1SZxHR99LDFQmsj4GLFcmaGiPXL6rNe4H
+FALAH 145|1300|1srYqQm_yNX-GMaZaaZLrFEq_wG-bUp0L
+FALAH 147|1300|1F3mJAcrgIwx39nlA_BHgneUJTdYD1ZcQ
+MALIKA 1|1150|1NG7LCS-SGDWJECf5JVIdBsN2x4C9Qsrz
+MALIKA 2|1150|1PZrL_yBOPvfc-C7VjJJQnB-E3FttOBKk
+MALIKA 3|1150|1EUsbmvUcj68ibUe_liD7w_nOAcaPyNNq
+MALIKA 4|1150|1ZDIC3SWTGMsjnnIw8v4nrecY89D51Ekj
+MALIKA 5|1150|1fOdspDoT8ke_uU3SyFo5x7zi2xuKNKBU
+CANTIK 101|1150|1aBgemnjifnDuHwlDgtsP9g7n1_2wHvwT
+CANTIK 102|1200|1EEK4x29Ndd_nXlT3LTGoMRHx8zkwVFIz
+CANTIK 103|1200|1UFhIAdR92RFMTbEn7KhSWAfRx2SpCk1O
+CANTIK 104|1200|1KoTOgws7DbJc687ARigZ1Bw1noaNF_AL
+CANTIK 105|1300|13K0jegRVwW9bPe9iHI5PRrZ52cDbv01J
+CANTIK 106|1300|1cCN_nOOQNi9vie5epDAVT3eOvTSvBTtP
+CANTIK 107|1300|1ukavxmhGkHqvD_WfPz0hFlh8o4PdXWrX
+CANTIK 108|1200|1px_6N0tqQWLtcn7jmYtLiuRxBMYvna7U
+CANTIK 109|1200|14B1FL4zwfOd3y_LpHQmopfq73vVlWkOO
+CANTIK 110|1200|16nAzF2Ek2mIek798kcftHj0tQkWI2BYF
+CANTIK 111|1300|1e1q8BJQRuC5eJK3SwEYLqUL9R0-Mh3Yo
+CANTIK 112|1300|14nAzlex1HRa9soooRAkcuJzXYiuhPelM
+CANTIK 113|1300|13U_b4uKwY7YUZ7PR2XfsTRT0J-6hKF7T
+CANTIK 87|1350|116CdEmACpEe9S6k7nQxiOfeNaA9bDdjI
+CANTIK 88|1350|17tefZtkNOClNyJBWajOee0OfrBJlVNQj
+CANTIK 89|1350|1maUdj6KozptsokmlL9ycoXc5s98SjYvY
+CANTIK 90|1350|1hrcMSiw0Xb9Pf_vYfbQKl5EZvdnuC-p_
+CANTIK 91|1350|1n_nITamBg43NPogVsTpl0dkeYXdyg4Bl
+CANTIK 92|1350|1xBj6IIx60wVBfbECf-j95EOFA80J2eqa
+CANTIK 93|1350|1SsZlYwroOhcbpauk_JqxcXVxQAN-7o0H
+CANTIK 94|1200|1W8pK2Ir9Fd6HHCRTvo_AFi4AWI7TtPBq
+CANTIK 95|1200|1IfCuN7BjiKPwzSTaMv1UEI5uBq2jukMK
+CANTIK 96|1200|12tIP2QZ-2Z1CPgjXsJUaA5tB5hRsedBl
+CANTIK 97|1200|1T0gtotp8z8TPC9QmdS5jyRKzSRMND9uL
+CANTIK 98|1250|1o7z0N3icMz98IGTOcNLnToBW0wGS1p6V
+CANTIK 99|1250|1lqOOWxaUDQE8BoBcQpBdGionU-pRrY-9
+CANTIK 100|1150|1ftftCBazNwgEzZ1NIxu83A0LpeklvDya
+AVIS 133|1200|1ChynVZLHMx6L8x1njDdhgaH5YExiuzkw
+AVIS 134|1200|1yqvF9XG_NNcdPE57nsE3FOPPphsPbHXH
+AVIS 135|1200|1C7Y57hr3prw3DsIfcJHByHqex69Qxr6t
+AVIS 136|1150|1Ke3entpMSqdndjM0thCxUOmoAP7qJ_jI
+AVIS 137|1250|1j2mpxXevUrUth59_ob_6UTjHGxfyha02
+AVIS 138|1250|1IGxsiOGLr9h1ACZR8AfWwKyX-LsUyxiy
+AVIS 123|1150|1ISdtmrwCuVkBAo7VAAldVmegt6IbEPu5
+AVIS 124|1150|1aOZNnr2nSzAgdWVg0ODHb-1rG2VTJQfN
+AVIS 125|1150|1haufHiMAx7VzYVGnxpSEmA16lTqzIBrS
+AVIS 126|1150|1HtaRAzou6TE3lkf3Y-1IXj3PrUGHO5Wf
+AVIS 127|1150|13qSCSL1Lj5EUIpSoa4zW1DebReVjQFzk
+AVIS 128|1150|10pmKchMnYp11WQRhx9fgPIeZV9kq851q
+AVIS 129|1150|1XsKP20IPkGU5i-75PoYEx0ehew3kCsBK
+AVIS 130|1150|14-GhyBpVEImhfMMZpIs131Lj3JG7x-tl
+AVIS 131|950|1SBmYYc4BbigHtUobEE7Y8hzStXuZJL2u
+AVIS 132|950|1b6d5AjzVKAj825y_y2JoPX0c-gXAw-IJ
+LUXURY 1 LITE|1300|1NswmpPTTOof1Jb7A9x0dAhYEagiRRBmq
+`;
+
 const WA_NUMBER = "6285111304704";
-let DATA = EMBED;
-let brand = "Semua", query = "";
-let current = [], deck = [];
 
-const fmt = n => Number(n) > 0 ? "Rp " + Number(n).toLocaleString("id-ID") : "Harga menyusul";
+const CATS = {
+  blangko: { label: "Undangan Blangko" },
+  art:     { label: "Undangan Art Paper" },
+  custom:  { label: "Undangan Custom" }
+};
 
-function parseCSV(text) {
-  const rows = []; let row = [], cell = "", q = false;
-  for (let k = 0; k < text.length; k++) {
-    const c = text[k];
-    if (q) {
-      if (c === '"') { if (text[k + 1] === '"') { cell += '"'; k++; } else q = false; }
-      else cell += c;
-    } else if (c === '"') q = true;
-    else if (c === ",") { row.push(cell); cell = ""; }
-    else if (c === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
-    else if (c !== "\r") cell += c;
-  }
-  if (cell || row.length) { row.push(cell); rows.push(row); }
-  return rows;
-}
+const DEFAULTS = {
+  blangko: { min: 50,  pre: "4 Hari",                       bahan: "Briefcard (Doff)",  kat: "Undangan Blangko" },
+  art:     { min: 200, pre: "7 Hari (Setelah ACC Desain)",  bahan: "Art Paper (Glossy)", kat: "Undangan Art Paper" }
+};
 
-function fromCSV(text) {
-  const rows = parseCSV(text).filter(r => r.some(x => x.trim()));
-  const head = rows.shift().map(h => h.trim().toLowerCase());
-  const col = name => head.indexOf(name);
-  const iKode = col("kode blangko"), iHarga = col("harga jual"), iUk = col("ukuran plastik"),
-        iGbr = col("link gambar"), iMin = col("min order"), iDesc = col("deskripsi"),
-        iBahan = col("bahan"), iTebal = col("ketebalan");
-  const get = (r, i) => (i >= 0 && r[i] ? r[i].trim() : "");
-  const items = [];
-  for (const r of rows) {
-    const kode = get(r, iKode);
-    if (!kode) continue;
-    const m = kode.match(/^(.*?)\s*(\d+)$/);
-    items.push({
-      kode,
-      brand: m ? m[1].trim() : kode,
-      harga: Number(get(r, iHarga).replace(/[^\d]/g, "")) || 0,
-      ukuran: get(r, iUk),
-      gambars: get(r, iGbr) ? [get(r, iGbr)] : [],
-      min: get(r, iMin),
-      deskripsi: get(r, iDesc),
-      bahan: get(r, iBahan),
-      ketebalan: get(r, iTebal)
-    });
-  }
-  items.sort((a, b) => a.brand === b.brand
-    ? a.kode.localeCompare(b.kode, "id", { numeric: true })
-    : a.brand.localeCompare(b.brand, "id"));
-  return { items, brands: [...new Set(items.map(i => i.brand))] };
-}
-
-async function loadData() {
-  try {
-    const res = await fetch(CSV_URL, { cache: "no-store" });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const parsed = fromCSV(await res.text());
-    if (parsed.items.length) DATA = parsed;
-  } catch (e) {
-    DATA = EMBED;   // fallback: data tertanam di HTML
-  }
-}
-
-function specLine(i) {
-  const parts = [];
-  if (i.min) parts.push("Min order " + i.min + " pcs");
-  if (i.bahan) parts.push("Bahan: " + i.bahan);
-  if (i.ketebalan) parts.push("Ketebalan: " + i.ketebalan);
-  return parts.join(" · ");
-}
-
-function buildChips() {
-  const chips = document.getElementById("brandChips");
-  chips.innerHTML = "";
-  ["Semua", ...DATA.brands].forEach(b => {
-    const btn = document.createElement("button");
-    btn.className = "chip" + (b === brand ? " active" : "");
-    btn.textContent = b;
-    btn.onclick = () => {
-      brand = b;
-      document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === btn));
-      render();
-    };
-    chips.appendChild(btn);
-  });
-}
-
-document.getElementById("q").addEventListener("input", e => {
-  query = e.target.value.trim().toLowerCase();
-  render();
+const ITEMS = RAW.trim().split("\n").map(line => {
+  const [code, price, id] = line.split("|");
+  const cat = code.startsWith("LUXURY") ? "art" : "blangko";
+  return {
+    code,
+    price: Number(price),
+    img: `https://drive.google.com/thumbnail?id=${id}&sz=w1000`,
+    cat,
+    series: ["GRIYA", "SAYANG", "KANGEN", "KASIH", "SALMA"].find(g => code.startsWith(g)) || code.replace(/\s+\d+$/, "")
+  };
 });
 
-function render() {
-  const grid = document.getElementById("grid");
-  grid.innerHTML = "";
-  current = DATA.items.filter(i =>
-    (brand === "Semua" || i.brand === brand) &&
-    (!query || i.kode.toLowerCase().includes(query))
-  );
-  document.getElementById("empty").hidden = current.length > 0;
-  current.forEach((i, idx) => {
-    const card = document.createElement("article");
-    card.className = "card";
-    const thumb = i.gambars && i.gambars.length
-      ? `<img src="${i.gambars[0]}" alt="${i.kode}" loading="lazy">`
-      : `Gambar belum tersedia`;
-    card.innerHTML = `
-      <div class="thumb">${thumb}</div>
-      <div class="info">
-        <div class="code"></div>
-        <div class="size"></div>
-        <div class="price"></div>
-        <div class="spec"></div>
-      </div>`;
-    card.querySelector(".code").textContent = i.kode;
-    card.querySelector(".size").textContent = i.ukuran ? "Ukuran plastik: " + i.ukuran : "";
-    card.querySelector(".price").textContent = fmt(i.harga);
-    card.querySelector(".spec").textContent = specLine(i);
-    card.onclick = () => openModal(idx);
-    grid.appendChild(card);
-  });
+const state = { cat: "blangko", series: "Semua", sort: "asc" };
+
+const $ = id => document.getElementById(id);
+const rupiah = n => "Rp " + n.toLocaleString("id-ID");
+
+function renderTabs() {
+  $("tabs").innerHTML = Object.keys(CATS).map(k =>
+    `<button class="tab ${state.cat === k ? "active" : ""}" data-cat="${k}">${CATS[k].label}</button>`
+  ).join("");
 }
 
-// ---- detail popup with swipe within one brand ----
-const modal = document.getElementById("modal");
-const track = document.getElementById("track");
-const counter = document.getElementById("counter");
-const wa = document.getElementById("wa");
-
-function buildSlides() {
-  track.innerHTML = "";
-  deck.forEach(i => {
-    const s = document.createElement("div");
-    s.className = "slide";
-    const img = i.gambars && i.gambars.length
-      ? `<img src="${i.gambars[0]}" alt="${i.kode}">`
-      : "Gambar belum tersedia";
-    s.innerHTML = `
-      <div class="img">${img}</div>
-      <h2></h2>
-      <div class="size"></div>
-      <div class="price"></div>
-      <div class="spec"></div>
-      <div class="desc"></div>`;
-    s.querySelector("h2").textContent = i.kode;
-    s.querySelector(".size").textContent = i.ukuran ? "Ukuran plastik: " + i.ukuran : "";
-    s.querySelector(".price").textContent = fmt(i.harga);
-    s.querySelector(".spec").textContent = specLine(i);
-    s.querySelector(".desc").textContent = i.deskripsi || "";
-    track.appendChild(s);
-  });
+function renderSeries(list) {
+  const names = [...new Set(list.map(i => i.series))];
+  $("series").innerHTML = ["Semua", ...names].map(n =>
+    `<button class="chip ${state.series === n ? "active" : ""}" data-series="${n}">${n}</button>`
+  ).join("");
 }
 
-function slideIndex() {
-  const w = track.clientWidth || 1;
-  return Math.min(deck.length - 1, Math.max(0, Math.round(track.scrollLeft / w)));
-}
+function renderGrid() {
+  const toolbar = $("toolbar");
+  if (state.cat === "custom") {
+    toolbar.style.display = "none";
+    $("grid").innerHTML = `<p class="empty">Katalog undangan custom sedang disiapkan. Silakan hubungi kami via WhatsApp.</p>`;
+    return;
+  }
+  toolbar.style.display = "";
+  const base = ITEMS.filter(i => i.cat === state.cat);
+  renderSeries(base);
 
-function updateInfo() {
-  const k = slideIndex();
-  const i = deck[k];
-  if (!i) return;
-  counter.textContent = `${k + 1} / ${deck.length}`;
-  const msg = `Halo admin Diyanda Gallery, saya mau tanya produk ${i.kode} (harga ${fmt(i.harga)}). Apakah masih tersedia?`;
-  wa.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
-  wa.textContent = `Tanya ${i.kode} via WhatsApp`;
-  document.getElementById("prev").disabled = k === 0;
-  document.getElementById("next").disabled = k === deck.length - 1;
+  const list = base
+    .filter(i => state.series === "Semua" || i.series === state.series)
+    .sort((a, b) => state.sort === "asc"
+      ? a.price - b.price || a.code.localeCompare(b.code)
+      : b.price - a.price || a.code.localeCompare(b.code));
+
+  $("grid").innerHTML = list.length
+    ? list.map(i => {
+        const idx = ITEMS.indexOf(i);
+        return `<div class="card" data-idx="${idx}">
+          <img src="${i.img}" alt="${i.code}" loading="lazy" referrerpolicy="no-referrer">
+          <div class="meta">
+            <div class="kode">${i.code}</div>
+            <div class="harga">${rupiah(i.price)}</div>
+          </div>
+        </div>`;
+      }).join("")
+    : `<p class="empty">Belum ada produk di kategori ini.</p>`;
 }
 
 function openModal(idx) {
-  deck = current.filter(x => x.brand === current[idx].brand);
-  const pos = deck.indexOf(current[idx]);
-  buildSlides();
-  modal.hidden = false;
-  requestAnimationFrame(() => {
-    track.scrollLeft = pos * track.clientWidth;
-    updateInfo();
-  });
+  const i = ITEMS[idx];
+  const d = DEFAULTS[i.cat];
+  $("m-img").src = i.img;
+  $("m-img").alt = i.code;
+  $("m-kode").textContent = i.code;
+  $("m-harga").textContent = rupiah(i.price);
+  $("m-kat").textContent = d.kat;
+  $("m-min").textContent = d.min + " pcs";
+  $("m-pre").textContent = d.pre;
+  $("m-bahan").textContent = d.bahan;
+  const msg = encodeURIComponent(`Halo Diyanda Gallery, saya ingin menanyakan undangan model ${i.code}.`);
+  $("m-wa").href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
+  $("overlay").classList.add("open");
 }
 
-let scrollTimer;
-track.addEventListener("scroll", () => {
-  clearTimeout(scrollTimer);
-  scrollTimer = setTimeout(updateInfo, 80);
-}, { passive: true });
+function closeModal() {
+  $("overlay").classList.remove("open");
+}
 
-function step(d) { track.scrollBy({ left: d * track.clientWidth, behavior: "smooth" }); }
-document.getElementById("prev").onclick = () => step(-1);
-document.getElementById("next").onclick = () => step(1);
-document.getElementById("close").onclick = () => modal.hidden = true;
-modal.addEventListener("click", e => { if (e.target === modal) modal.hidden = true; });
-document.addEventListener("keydown", e => {
-  if (modal.hidden) return;
-  if (e.key === "ArrowLeft") step(-1);
-  if (e.key === "ArrowRight") step(1);
-  if (e.key === "Escape") modal.hidden = true;
+$("tabs").addEventListener("click", e => {
+  const btn = e.target.closest("[data-cat]");
+  if (!btn) return;
+  state.cat = btn.dataset.cat;
+  state.series = "Semua";
+  renderTabs();
+  renderGrid();
 });
 
-loadData().then(() => { buildChips(); render(); });
+$("series").addEventListener("click", e => {
+  const btn = e.target.closest("[data-series]");
+  if (!btn) return;
+  state.series = btn.dataset.series;
+  renderGrid();
+});
+
+$("sort").addEventListener("change", e => {
+  state.sort = e.target.value;
+  renderGrid();
+});
+
+$("grid").addEventListener("click", e => {
+  const card = e.target.closest("[data-idx]");
+  if (card) openModal(Number(card.dataset.idx));
+});
+
+$("m-close").addEventListener("click", closeModal);
+$("overlay").addEventListener("click", e => {
+  if (e.target.id === "overlay") closeModal();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeModal();
+});
+
+renderTabs();
+renderGrid();
 </script>
 </body>
 </html>
